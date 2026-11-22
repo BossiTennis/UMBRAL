@@ -1206,6 +1206,41 @@
   
   /* Planes, ciclo y entrada */
   .plan-tag{font-weight:700;} .plan-health{background:var(--accent-dim);color:var(--accent);} .plan-alto_rendimiento{background:var(--accent);color:var(--on-accent);}
+  .plan-habitos{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}
+  .reto-card .reto-barra{height:8px;border-radius:4px;background:var(--panel3);overflow:hidden;margin:12px 0 6px;}
+  .reto-card .reto-barra i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s;}
+  .reto-meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);}
+  .reto-hecho{color:var(--accent);font-weight:700;}
+  .reto-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 8px;}
+  .reto-dia{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;}
+  .reto-dia b{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--on-accent);}
+  .reto-dia.hecho b{background:var(--gold);border-color:var(--gold);}
+  .reto-dia.hoy i{color:var(--ink);font-weight:700;font-style:normal;}
+  .reto-dia i{font-style:normal;}
+  .reto-dia.futuro{opacity:.4;cursor:default;}
+  .reto-suma{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;}
+  .reto-opciones{display:grid;gap:8px;margin-top:10px;}
+  .reto-opcion{text-align:left;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;}
+  .reto-opcion b{display:block;font-size:13.5px;} .reto-opcion span{font-size:12px;color:var(--muted);}
+  .mat-fila{border-top:1px solid var(--border);padding:12px 0;}
+  .mat-fila:first-of-type{border-top:0;}
+  .mat-tiene{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;}
+  .mat-tiene input{accent-color:var(--accent);width:18px;height:18px;margin:0;}
+  .mat-peso{display:flex;align-items:center;gap:8px;margin:8px 0 0 28px;flex-wrap:wrap;}
+  .mat-peso input[type=number]{width:72px;} .mat-peso select{width:110px;} .mat-peso span{font-size:12.5px;color:var(--muted);}
+  .mat-add{margin:8px 0 0 28px;}
+  .snack-etq-mat{display:inline-block;margin-left:6px;font-size:10.5px;color:var(--accent);}
+  .snack-dia.parcial b{background:transparent;border:2px solid var(--gold);color:var(--gold);font-family:'IBM Plex Mono',monospace;}
+  .snack-metadia{align-items:center;} .snack-metadia .fl{display:inline-flex;margin-left:4px;color:var(--gold);} .snack-metadia .fl svg{width:16px;height:16px;}
+  .snack-metapick{margin:12px 0 4px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);}
+  .snack-metabtns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+  .snack-metabtns button{padding:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;}
+  .snack-metabtns button.sel{border-color:var(--gold);background:var(--gold-dim);}
+  .snack-metabtns b{font-family:'IBM Plex Mono',monospace;font-size:18px;} .snack-metabtns small{font-size:10px;color:var(--muted);}
+  .snack-matsel{display:flex;flex-wrap:wrap;gap:6px 14px;} .mat-chk{font-size:13px;display:flex;gap:6px;align-items:center;} .mat-chk input{accent-color:var(--accent);}
+  .snack-metadia{display:flex;gap:6px;margin:12px 0 4px;} .snack-metadia i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);} .snack-metadia i.on{background:var(--gold);border-color:var(--gold);}
+  .hab-subir{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--muted);border-left:3px solid var(--gold);padding-left:10px;}
+  .hab-subir b{color:var(--ink);}
   .plan-lista{margin:8px 0 2px 16px;font-size:12.5px;line-height:1.7;}
   .pipe-card.pipe-alerta{border-color:var(--danger);} .pipe-card.pipe-cerrado{opacity:.55;}
   .pipe-etapas{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;}
@@ -1833,9 +1868,373 @@ const PLANES = {
       'Orientación nutricional individualizada ligada al ciclo',
       'WhatsApp: respuesta en 24-48 h laborables'
     ]
+  },
+  habitos: {
+    id:'habitos', nombre:'Hábitos', corto:'Hábitos', precio:15,
+    entrenamiento:false, enFiltro:false,
+    cuestionario:'semanal', ajustesDias:0, ajustesTxt:'sin programación de entrenamiento',
+    videos:{ min:0, max:0 }, respuestaVideo:'', respuestaVideoHoras:null,
+    tests:{ n:0, nivel:'ninguno' }, retestSemanas:0,
+    informe:false, informeSemanas:0,
+    videollamadaArranque:false, videollamadaMensual:false,
+    competicion:false, avisoCambioHoras:0,
+    whatsapp:'', orientacionCiclo:'general',
+    incluye:[
+      'Seguimiento de tus hábitos y los que yo propongo',
+      'Registro de sueño y descanso, el de la noche y el de la mañana',
+      'Cuestionario semanal de cómo te has sentido',
+      'Reto deportivo de la semana',
+      'Snacks de movimiento, con tu objetivo diario y tu racha',
+      'Registro del ciclo menstrual, con alimentación vinculada a cada fase',
+      'Calendario con todo lo que vas registrando',
+      'Resumen mensual de cómo ha ido el mes',
+      'Estudio con métodos respaldados por la ciencia'
+    ]
   }
 };
 function planDe(atleta){ return PLANES[atleta && atleta.plan] || PLANES[PLAN_DEFECTO]; }
+// Plan sin programación de entrenamiento (Hábitos): la app muestra otra interfaz, sin Semana, Sesión ni periodización.
+function esHabitos(atleta){ return !!atleta && planDe(atleta).entrenamiento === false; }
+function atletaActual(){ return state.athletes.find(a=>a.id === state.athleteAsId) || null; }
+// Las pestañas que ya no existen en Hábitos aterrizan en «Hoy»; así valen los accesos y sesiones guardadas de antes.
+function normalizaTabHabitos(){ if(state.tab === 'rutina' || state.tab === 'diario') state.tab = 'calendario'; }
+function icLibro(){
+  return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5.2 8.3 4.5 5 4.5v13c3.3 0 5.5.7 7 2 1.5-1.3 3.7-2 7-2v-13c-3.3 0-5.5.7-7 2z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg>`;
+}
+function tplHabitosSubir(){
+  const h = PLANES.health, a = PLANES.alto_rendimiento;
+  return `<p class="sj-sub" style="margin-top:10px;">Sin plan de entrenamiento individualizado.</p>
+    <p class="hab-subir"><b>¿Quieres que además diseñe yo tu entrenamiento?</b><br>Escríbeme y vemos qué plan te encaja: ${escapeHtml(h.nombre)} (${h.precio} €/mes) o ${escapeHtml(a.nombre)} (${a.precio} €/mes). Mientras tanto, sigues en Hábitos con todo lo que tienes aquí.</p>`;
+}
+// Secciones visibles en la ficha del entrenador: en Hábitos no hay plan, sesiones ni progreso de carga que mirar.
+function seccionesAtletaDe(tab, athleteId){
+  const at = state.athletes.find(a=>a.id === athleteId);
+  let l = ATLETA_SECCIONES[tab] || [];
+  if(esHabitos(at)) l = l.filter(x=>!['progreso','cruces','diario'].includes(x.k));
+  return l;
+}
+
+// ---------- RETOS SEMANALES ----------
+// Un reto deportivo por semana (lunes a domingo). Se asigna solo (rotando el banco y subiendo de nivel
+// a medida que se cumplen), lo puede cambiar el atleta si aún no ha empezado, y el entrenador puede
+// poner el que quiera, uno del banco o uno propio. Se guarda en «reto-<id>».
+const RETOS_CATS = { pasos:'Pasos', cardio:'Cardio', fuerza:'Fuerza', movilidad:'Movilidad y equilibrio', novedad:'Novedad', social:'En compañía', recuperacion:'Recuperación y sueño' };
+// modo 'dias': marcas cada día que lo cumples y la meta son días (máx. 7). modo 'suma': sumas una cantidad (minutos, salidas…) y la meta es el total.
+const RETOS_BANCO = [
+  { id:'pasos7k', cat:'pasos', nivel:1, titulo:'7.000 pasos cada día', desc:'Cuenta los pasos con tu móvil o reloj y marca cada día que llegues a 7.000.', modo:'dias', meta:7, unidad:'días',
+    porQue:'En estudios con muchas personas, buena parte de la reducción del riesgo de mortalidad aparece ya cerca de los 7.000 pasos diarios; a partir de ahí las mejoras son cada vez más pequeñas.' },
+  { id:'caminaComida', cat:'pasos', nivel:1, titulo:'10 minutos andando después de comer', desc:'Después de la comida principal, un paseo tranquilo de 10 minutos. Cinco días.', modo:'dias', meta:5, unidad:'días',
+    porQue:'Moverte suave tras comer ayuda a que la glucosa no suba tanto después de la comida, y se nota en la energía de la tarde.' },
+  { id:'escaleras', cat:'pasos', nivel:1, titulo:'Escaleras siempre que haya opción', desc:'Sube por las escaleras en lugar de usar ascensor o escalera mecánica. Marca los días que lo cumplas (cinco).', modo:'dias', meta:5, unidad:'días',
+    porQue:'Subir escaleras es esfuerzo de intensidad moderada-alta que cabe en un día normal sin buscar tiempo extra.' },
+  { id:'sinCoche', cat:'pasos', nivel:1, titulo:'Trayectos cortos, a pie', desc:'Todo trayecto de menos de un kilómetro, andando. Cinco días.', modo:'dias', meta:5, unidad:'días',
+    porQue:'Convierte desplazamientos que ya haces en pasos, sin añadir tiempo a tu día.' },
+  { id:'llamadaPie', cat:'pasos', nivel:1, titulo:'Llamadas caminando', desc:'Las llamadas de voz de la semana, de pie o caminando. Cinco días.', modo:'dias', meta:5, unidad:'días',
+    porQue:'Suma pasos y rompe el tiempo seguido sentado sin quitarte ni un minuto de agenda.' },
+  { id:'pausaHora', cat:'pasos', nivel:1, titulo:'Una pausa activa por cada hora sentado', desc:'Cada hora sentado o estudiando, de uno a dos minutos de movimiento. Cinco días.', modo:'dias', meta:5, unidad:'días',
+    porQue:'Interrumpir el tiempo prolongado sentado con unos minutos de caminar o ejercicios ligeros se asocia con mejor control de la glucosa y la insulina después de las comidas.' },
+  { id:'snacks7', cat:'cardio', nivel:1, titulo:'Un Snack de movimiento cada día', desc:'Los siete días de la semana, al menos un Snack. Si haces más, mejor.', modo:'dias', meta:7, unidad:'días',
+    porQue:'La constancia pesa más que la intensidad: pequeñas dosis diarias son más fáciles de sostener que una sesión grande de vez en cuando.' },
+  { id:'movCadera', cat:'movilidad', nivel:1, titulo:'5 minutos de movilidad al despertar', desc:'Cadera, columna y hombros, nada más levantarte. Seis días.', modo:'dias', meta:6, unidad:'días',
+    porQue:'Empezar el día moviendo las articulaciones grandes es un ancla fácil para crear el hábito y suele quitar la sensación de rigidez de la mañana.' },
+  { id:'equilibrio', cat:'movilidad', nivel:1, titulo:'Equilibrio mientras te lavas los dientes', desc:'Un minuto a una pierna y otro minuto a la otra, cada día de la semana.', modo:'dias', meta:7, unidad:'días',
+    porQue:'El equilibrio a una pierna entrena la estabilidad de tobillo y cadera, y el entrenamiento de equilibrio puede ayudar a reducir el riesgo de esguinces de tobillo.' },
+  { id:'estirarNoche', cat:'recuperacion', nivel:1, titulo:'10 minutos de movilidad antes de dormir', desc:'Movilidad suave y respiración lenta, sin pantallas. Cinco noches.', modo:'dias', meta:5, unidad:'noches',
+    porQue:'Una rutina suave y predecible antes de acostarte ayuda a bajar la activación y puede facilitar quedarte dormida o dormido.' },
+  { id:'luzManana', cat:'recuperacion', nivel:1, titulo:'Luz natural por la mañana', desc:'Diez minutos al aire libre en la primera parte del día. Cinco días.', modo:'dias', meta:5, unidad:'días',
+    porQue:'La luz de la mañana ayuda a fijar el ritmo circadiano, que es la base del sueño y de la energía durante el día.' },
+  { id:'paseoSinMovil', cat:'recuperacion', nivel:1, titulo:'Paseo sin móvil', desc:'Quince minutos caminando sin auriculares ni pantalla. Cuatro días.', modo:'dias', meta:4, unidad:'días',
+    porQue:'Un paseo sin estímulos baja el ritmo mental y es una forma sencilla de desconectar.' },
+  { id:'sentadillas', cat:'fuerza', nivel:2, titulo:'50 sentadillas al día, repartidas', desc:'Cinco bloques de diez a lo largo del día, sin material. Cinco días.', modo:'dias', meta:5, unidad:'días',
+    porQue:'Repartir el volumen en bloques pequeños permite acumular trabajo de piernas sin necesidad de una sesión ni de material.' },
+  { id:'plancha', cat:'fuerza', nivel:2, titulo:'Plancha: 5 segundos más cada día', desc:'Empieza con un tiempo cómodo y suma 5 segundos cada día. Seis días, con un día de descanso.', modo:'dias', meta:6, unidad:'días',
+    porQue:'Una progresión pequeña y medible es la que más se sostiene: notas el avance sin llegar a la fatiga.' },
+  { id:'fuerzaCasa', cat:'fuerza', nivel:2, titulo:'Tres circuitos de fuerza en casa', desc:'Unos 15 minutos con tu peso corporal: piernas, empuje, tracción y core. Tres veces esta semana.', modo:'suma', meta:3, unidad:'circuitos',
+    porQue:'Las recomendaciones de actividad física piden trabajar la fuerza al menos dos días a la semana, además del trabajo aeróbico.' },
+  { id:'salidas30', cat:'cardio', nivel:2, titulo:'Tres salidas de 30 minutos', desc:'Caminar rápido, correr suave o bici, a un ritmo en el que puedas hablar. Tres salidas.', modo:'suma', meta:3, unidad:'salidas',
+    porQue:'El ritmo conversacional trabaja la base aeróbica con poca fatiga y es el que más fácil se mantiene en el tiempo.' },
+  { id:'respNasal', cat:'cardio', nivel:2, titulo:'Un paseo respirando por la nariz', desc:'Quince minutos manteniendo la respiración nasal. Cuatro días.', modo:'dias', meta:4, unidad:'días',
+    porQue:'Respirar por la nariz te obliga a mantener una intensidad cómoda: es una forma sencilla de comprobar que vas a ritmo aeróbico.' },
+  { id:'mochila', cat:'fuerza', nivel:2, titulo:'Paseo con mochila', desc:'Veinte minutos caminando con una mochila ligera (de 3 a 5 kg). Dos veces. Si te molesta la espalda, sáltatelo.', modo:'suma', meta:2, unidad:'paseos',
+    porQue:'Cargar un poco de peso aumenta el gasto del paseo y trabaja espalda y core con muy poca complicación.' },
+  { id:'rutaNueva', cat:'novedad', nivel:2, titulo:'Descubre una ruta nueva', desc:'Camina o corre por un camino que no conozcas.', modo:'suma', meta:1, unidad:'ruta',
+    porQue:'La novedad mantiene la motivación y te obliga a prestar atención al terreno, que añade un pequeño reto de coordinación.' },
+  { id:'deporteNuevo', cat:'novedad', nivel:2, titulo:'Prueba un deporte nuevo', desc:'Una clase de baile, escalada, natación, pádel… Una vez esta semana.', modo:'suma', meta:1, unidad:'sesión',
+    porQue:'Aprender movimientos nuevos activa el aprendizaje motor y suele ser lo que más engancha.' },
+  { id:'conAmigo', cat:'social', nivel:2, titulo:'Muévete en compañía', desc:'Queda con alguien para caminar, entrenar o jugar al menos 20 minutos.', modo:'suma', meta:1, unidad:'quedada',
+    porQue:'Quedar con otras personas es de lo que más ayuda a mantener un hábito: añade compromiso y disfrute.' },
+  { id:'oms150', cat:'cardio', nivel:3, titulo:'150 minutos de movimiento', desc:'Cualquier actividad que suba un poco el pulso: caminar rápido, bici, nadar, entrenar. Apunta los minutos de cada día.', modo:'suma', meta:150, unidad:'min',
+    porQue:'La OMS recomienda entre 150 y 300 minutos semanales de actividad aeróbica de intensidad moderada para personas adultas.' },
+  { id:'pasos10k3', cat:'pasos', nivel:3, titulo:'Tres días de 10.000 pasos', desc:'Elige tres días y llega a 10.000. El resto de la semana, intenta no bajar de 6.000.', modo:'dias', meta:3, unidad:'días',
+    porQue:'Alternar días más y menos activos es más realista que forzar la misma cifra todos los días.' },
+  { id:'intervalos', cat:'cardio', nivel:3, titulo:'Intervalos andando y trotando', desc:'Diez minutos alternando 1 minuto rápido y 2 suave, con el esfuerzo que tú elijas. Dos veces.', modo:'suma', meta:2, unidad:'sesiones',
+    porQue:'Los intervalos cortos mejoran la forma cardiorrespiratoria en poco tiempo y se toleran bien cuando eliges tú el esfuerzo.' }
+];
+function retoPorId(id){ return RETOS_BANCO.find(r=>r.id === id) || null; }
+async function getRetoLog(athleteId){
+  let o = {}; try{ o = JSON.parse(await safeGet('reto-'+athleteId, true) || '{}') || {}; }catch(e){}
+  if(!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+  if(!o.semanas || typeof o.semanas !== 'object' || Array.isArray(o.semanas)) o.semanas = {};
+  Object.keys(o.semanas).forEach(k=>{
+    const e = o.semanas[k];
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(k) || !e || typeof e !== 'object') { delete o.semanas[k]; return; }
+    if(!e.marcas || typeof e.marcas !== 'object' || Array.isArray(e.marcas)) e.marcas = {};
+  });
+  return o;
+}
+async function saveRetoLog(athleteId, log){ return safeSet('reto-'+athleteId, JSON.stringify(log), true); }
+function retoDefDe(e){
+  if(!e) return null;
+  if(e.custom && e.custom.titulo){
+    const c = e.custom, modo = c.modo === 'suma' ? 'suma' : 'dias';
+    return { id:'propio', cat:'', nivel:0, titulo:String(c.titulo), desc:String(c.desc || ''), modo, meta:Math.max(1, +c.meta || 1), unidad:String(c.unidad || (modo === 'dias' ? 'días' : '')), porQue:'', propio:true };
+  }
+  return retoPorId(e.retoId);
+}
+function retoProgreso(def, e, lunes){
+  const fechas = []; for(let i = 0; i < 7; i++) fechas.push(sumaDiasISO(lunes, i));
+  let valor = 0;
+  fechas.forEach(f=>{ const m = e.marcas[f]; if(def.modo === 'suma') valor += (+m || 0); else if(m) valor += 1; });
+  const meta = def.modo === 'dias' ? Math.min(7, def.meta) : def.meta;
+  return { valor:Math.round(valor*10)/10, meta, pct:Math.min(100, Math.round(valor/meta*100)), hecho:valor >= meta, fechas };
+}
+function retoHecho(log, k){ const e = log.semanas[k], d = retoDefDe(e); return !!(d && retoProgreso(d, e, k).hecho); }
+function retoRacha(log){
+  let n = 0, f = weekOfISO();
+  if(retoHecho(log, f)) n++;
+  f = sumaDiasISO(f, -7);
+  while(log.semanas[f] && retoHecho(log, f)){ n++; f = sumaDiasISO(f, -7); }
+  return n;
+}
+// Elige el reto de una semana: no repite los de las 8 semanas anteriores y sube de nivel cada 3 retos cumplidos.
+function retoSugerido(log, lunes, excluir){
+  const ex = excluir || [];
+  const recientes = new Set(Object.keys(log.semanas).filter(k=>k < lunes).sort().slice(-8).map(k=>log.semanas[k].retoId).filter(Boolean));
+  const hechos = Object.keys(log.semanas).filter(k=>retoHecho(log, k)).length;
+  const nivelMax = Math.min(3, 1 + Math.floor(hechos/3));
+  let cand = RETOS_BANCO.filter(r=>r.nivel <= nivelMax && !recientes.has(r.id) && !ex.includes(r.id));
+  if(!cand.length) cand = RETOS_BANCO.filter(r=>!ex.includes(r.id));
+  const n = Math.floor(new Date(lunes + 'T00:00:00').getTime() / (7*86400000));
+  return cand[n % cand.length];
+}
+async function retoAsegura(athleteId, log){
+  const lunes = weekOfISO();
+  if(!log.semanas[lunes]){ const r = retoSugerido(log, lunes); log.semanas[lunes] = { retoId:r.id, por:'auto', marcas:{} }; await saveRetoLog(athleteId, log); }
+  return log;
+}
+function retoProgTxt(def, pr){ return def.modo === 'dias' ? `${pr.valor} de ${pr.meta} ${pr.meta === 1 ? 'día' : (def.unidad === 'noches' ? 'noches' : 'días')}` : `${pr.valor} de ${pr.meta} ${def.unidad || ''}`.trim(); }
+function retoFaltaTxt(def, pr){
+  const f = Math.round((pr.meta - pr.valor)*10)/10;
+  if(def.modo === 'dias') return `te ${f === 1 ? 'falta' : 'faltan'} ${f} ${f === 1 ? 'día' : (def.unidad === 'noches' ? 'noches' : 'días')}`;
+  return `te faltan ${f} ${def.unidad || ''}`.trim();
+}
+async function tplRetoCard(athleteId){
+  const at = state.athletes.find(a=>a.id === athleteId);
+  let log = await getRetoLog(athleteId);
+  if(esHabitos(at) && state.role === 'atleta') log = await retoAsegura(athleteId, log);
+  const lunes = weekOfISO(), hoy = todayISO(), e = log.semanas[lunes], def = retoDefDe(e);
+  if(!e || !def) return '';
+  const pr = retoProgreso(def, e, lunes), racha = retoRacha(log);
+  const sinEmpezar = !Object.keys(e.marcas).length;
+  let cuerpo;
+  if(def.modo === 'dias'){
+    cuerpo = `<div class="reto-dias">${pr.fechas.map((f, i)=>`<button type="button" class="reto-dia ${e.marcas[f] ? 'hecho' : ''} ${f === hoy ? 'hoy' : ''} ${f > hoy ? 'futuro' : ''}" data-retodia="${f}" ${f > hoy ? 'disabled' : ''}><i>${'LMXJVSD'[i]}</i><b>${e.marcas[f] ? '✓' : ''}</b></button>`).join('')}</div>`;
+  } else {
+    const dias = pr.fechas.filter(f=>f <= hoy);
+    cuerpo = `<div class="reto-dias">${pr.fechas.map((f, i)=>`<span class="reto-dia ${e.marcas[f] ? 'hecho' : ''} ${f === hoy ? 'hoy' : ''} ${f > hoy ? 'futuro' : ''}"><i>${'LMXJVSD'[i]}</i><b>${e.marcas[f] ? escapeHtml(String(e.marcas[f])) : ''}</b></span>`).join('')}</div>
+      <div class="reto-suma"><select id="retoDiaSel">${dias.map(f=>`<option value="${f}" ${f === hoy ? 'selected' : ''}>${f === hoy ? 'Hoy' : fechaCortaISO(f)}</option>`).join('')}</select>
+        <input type="number" id="retoVal" min="0" step="any" inputmode="decimal" placeholder="${escapeHtml(def.unidad || 'cantidad')}" style="width:100px;" value="${e.marcas[hoy] || ''}">
+        <button class="btn small" data-retosuma="1">Guardar</button></div>`;
+  }
+  let elige = '';
+  if(state.retoElige && sinEmpezar){
+    const excl = [e.retoId || ''], alt = [];
+    for(let i = 0; i < 4; i++){ const r = retoSugerido(log, lunes, excl); if(!r) break; alt.push(r); excl.push(r.id); }
+    elige = `<div class="reto-opciones">${alt.map(r=>`<button type="button" class="reto-opcion" data-retoelige="${r.id}"><b>${escapeHtml(r.titulo)}</b><span>${escapeHtml(RETOS_CATS[r.cat] || '')} · ${r.modo === 'dias' ? r.meta + ' días' : r.meta + ' ' + r.unidad}</span></button>`).join('')}</div>`;
+  }
+  return `<div class="card snack-card reto-card ${pr.hecho ? 'hecho' : ''}">
+    <div class="snack-top">
+      <div><span class="snack-eyebrow">Reto de la semana${e.por === 'coach' ? ' · de tu entrenador' : ''}</span><h2 style="margin:2px 0 0;">${escapeHtml(def.titulo)}</h2></div>
+      ${racha ? `<div class="snack-racha viva" title="Semanas seguidas cumpliendo el reto">${icFlama()}<b>${racha}</b><span>sem.</span></div>` : ''}
+    </div>
+    <p class="snack-estado" style="margin:8px 0 0;">${escapeHtml(def.desc)}</p>
+    <div class="reto-barra"><i style="width:${pr.pct}%"></i></div>
+    <div class="reto-meta"><span>${escapeHtml(retoProgTxt(def, pr))}</span><span class="${pr.hecho ? 'reto-hecho' : ''}">${pr.hecho ? '¡Reto cumplido!' : escapeHtml(retoFaltaTxt(def, pr))}</span></div>
+    ${cuerpo}
+    ${def.porQue ? `<button type="button" class="snack-info-link" data-retoinfo="1">¿Por qué este reto?</button><p class="snack-nota" hidden>${escapeHtml(def.porQue)}</p>` : ''}
+    ${state.role === 'atleta' && sinEmpezar && !def.propio && e.por !== 'coach' ? `<button type="button" class="snack-info-link" data-retocambia="1">${state.retoElige ? 'Dejar este reto' : 'Prefiero otro reto'}</button>` : ''}
+    ${elige}
+  </div>`;
+}
+async function tplRetosHistorial(athleteId){
+  const log = await getRetoLog(athleteId), ks = Object.keys(log.semanas).sort().reverse().slice(0, 12);
+  const cumplidos = Object.keys(log.semanas).filter(k=>retoHecho(log, k)).length;
+  let html = `<div class="card"><h2>Retos semanales</h2>
+    <div class="snack-kpis"><div><b>${cumplidos}</b><span>cumplidos</span></div><div><b>${retoRacha(log)}</b><span>semanas seguidas</span></div><div><b>${Object.keys(log.semanas).length}</b><span>semanas con reto</span></div></div>`;
+  if(!ks.length) return html + `<div class="empty" style="margin-top:12px;">Todavía no hay retos. El de esta semana aparece en Hoy.</div></div>`;
+  html += `<div class="snack-tabla-wrap"><table class="snack-tabla"><thead><tr><th>Semana</th><th>Reto</th><th>Resultado</th></tr></thead><tbody>${ks.map(k=>{
+    const e = log.semanas[k], d = retoDefDe(e); if(!d) return '';
+    const pr = retoProgreso(d, e, k);
+    return `<tr><td>${fechaCortaISO(k)}</td><td>${escapeHtml(d.titulo)}</td><td>${pr.hecho ? '<b>✓</b> ' : ''}${escapeHtml(retoProgTxt(d, pr))}</td></tr>`;
+  }).join('')}</tbody></table></div></div>`;
+  return html;
+}
+async function retoResumenTxt(athleteId){
+  const log = await getRetoLog(athleteId), e = log.semanas[weekOfISO()], d = retoDefDe(e);
+  if(!d) return 'sin reto esta semana';
+  const pr = retoProgreso(d, e, weekOfISO());
+  return `${d.titulo} · ${pr.valor}/${pr.meta}${pr.hecho ? ' ✓' : ''}`;
+}
+async function tplRetosCoach(athleteId){
+  const log = await getRetoLog(athleteId), lunes = weekOfISO(), prox = sumaDiasISO(lunes, 7);
+  const grupos = Object.keys(RETOS_CATS).map(c=>`<optgroup label="${escapeHtml(RETOS_CATS[c])}">${RETOS_BANCO.filter(r=>r.cat === c).map(r=>`<option value="${r.id}">${escapeHtml(r.titulo)} (${r.modo === 'dias' ? r.meta + ' días' : r.meta + ' ' + r.unidad})</option>`).join('')}</optgroup>`).join('');
+  const actual = await tplRetoCard(athleteId);
+  const proxE = log.semanas[prox], proxD = retoDefDe(proxE);
+  return `${actual || '<div class="card"><div class="empty">Esta semana no hay reto asignado.</div></div>'}
+    <div class="card"><h2>Asignar reto</h2>
+      ${proxD ? `<p class="sj-sub">Próxima semana: <b>${escapeHtml(proxD.titulo)}</b></p>` : ''}
+      <div class="ex-grid">
+        <div><label class="field-label">Semana</label><select id="retoSemSel" style="width:100%;"><option value="esta">Esta semana</option><option value="prox">La próxima</option></select></div>
+        <div class="full"><label class="field-label">Del banco</label><select id="retoBancoSel" style="width:100%;"><option value="">— Elige uno —</option>${grupos}</select></div>
+      </div>
+      <p class="sj-sub" style="margin-top:10px;">O escribe uno propio (si rellenas el título, manda sobre el banco):</p>
+      <div class="ex-grid">
+        <div class="full"><input type="text" id="retoCTit" placeholder="Título del reto" maxlength="80" style="width:100%;"></div>
+        <div class="full"><input type="text" id="retoCDesc" placeholder="Cómo se cumple" maxlength="220" style="width:100%;"></div>
+        <div><select id="retoCModo" style="width:100%;"><option value="dias">Por días cumplidos</option><option value="suma">Sumando una cantidad</option></select></div>
+        <div><input type="number" id="retoCMeta" min="1" step="any" placeholder="Meta" style="width:100%;"></div>
+        <div><input type="text" id="retoCUni" placeholder="Unidad (min, salidas…)" maxlength="16" style="width:100%;"></div>
+      </div>
+      <div class="row" style="gap:8px;margin-top:10px;"><button class="btn" data-retoasignar="1">Asignar</button><button class="btn ghost" data-retoauto="1">Quitar el de esta semana</button></div>
+    </div>` + await tplRetosHistorial(athleteId);
+}
+function bindRetos(){
+  const aid = state.role === 'atleta' ? state.athleteAsId : state.selectedId;
+  if(!aid) return;
+  const g = id=>document.getElementById(id);
+  document.querySelectorAll('[data-retodia]').forEach(b=>b.addEventListener('click', async ()=>{
+    const f = b.dataset.retodia; if(f > todayISO()) return;
+    const log = await getRetoLog(aid), lunes = weekOfISO(), e = log.semanas[lunes], def = retoDefDe(e); if(!e || !def) return;
+    const antes = retoProgreso(def, e, lunes).hecho;
+    if(e.marcas[f]) delete e.marcas[f]; else e.marcas[f] = true;
+    await saveRetoLog(aid, log);
+    if(!antes && retoProgreso(def, e, lunes).hecho){ toast('¡Reto de la semana cumplido!'); try{ snackConfeti(false); }catch(_){} }
+    renderKeepScroll();
+  }));
+  document.querySelectorAll('[data-retosuma]').forEach(b=>b.addEventListener('click', async ()=>{
+    const f = (g('retoDiaSel') || {}).value || todayISO();
+    const v = parseFloat(String((g('retoVal') || {}).value || '').replace(',', '.'));
+    if(!isFinite(v) || v < 0){ toast('Escribe un número', true); return; }
+    const log = await getRetoLog(aid), lunes = weekOfISO(), e = log.semanas[lunes], def = retoDefDe(e); if(!e || !def) return;
+    const antes = retoProgreso(def, e, lunes).hecho;
+    if(v > 0) e.marcas[f] = v; else delete e.marcas[f];
+    await saveRetoLog(aid, log);
+    if(!antes && retoProgreso(def, e, lunes).hecho){ toast('¡Reto de la semana cumplido!'); try{ snackConfeti(false); }catch(_){} }
+    renderKeepScroll();
+  }));
+  document.querySelectorAll('[data-retoinfo]').forEach(b=>b.addEventListener('click', ()=>{ const p = b.nextElementSibling; if(p) p.hidden = !p.hidden; }));
+  document.querySelectorAll('[data-retocambia]').forEach(b=>b.addEventListener('click', ()=>{ state.retoElige = !state.retoElige; renderKeepScroll(); }));
+  document.querySelectorAll('[data-retoelige]').forEach(b=>b.addEventListener('click', async ()=>{
+    const log = await getRetoLog(aid), lunes = weekOfISO();
+    log.semanas[lunes] = { retoId:b.dataset.retoelige, por:'atleta', marcas:{} };
+    state.retoElige = false;
+    await saveRetoLog(aid, log); toast('Reto cambiado'); renderKeepScroll();
+  }));
+  document.querySelectorAll('[data-retoasignar]').forEach(b=>b.addEventListener('click', async ()=>{
+    const sem = (g('retoSemSel') || {}).value === 'prox' ? sumaDiasISO(weekOfISO(), 7) : weekOfISO();
+    const titulo = ((g('retoCTit') || {}).value || '').trim();
+    let entry;
+    if(titulo){
+      const modo = (g('retoCModo') || {}).value === 'suma' ? 'suma' : 'dias';
+      let meta = parseFloat(String((g('retoCMeta') || {}).value || '').replace(',', '.'));
+      if(!isFinite(meta) || meta < 1){ toast('Pon una meta (1 o más)', true); return; }
+      if(modo === 'dias') meta = Math.min(7, Math.round(meta));
+      entry = { custom:{ titulo, desc:((g('retoCDesc') || {}).value || '').trim(), modo, meta, unidad:((g('retoCUni') || {}).value || '').trim() }, por:'coach', marcas:{} };
+    } else {
+      const id = (g('retoBancoSel') || {}).value;
+      if(!retoPorId(id)){ toast('Elige un reto del banco o escribe uno propio', true); return; }
+      entry = { retoId:id, por:'coach', marcas:{} };
+    }
+    const log = await getRetoLog(aid), prev = log.semanas[sem];
+    if(prev && Object.keys(prev.marcas || {}).length && !confirm('Esa semana ya tiene progreso del reto anterior. ¿Cambiarlo y empezar de cero?')) return;
+    log.semanas[sem] = entry;
+    await saveRetoLog(aid, log); toast('Reto asignado'); renderKeepScroll();
+  }));
+  document.querySelectorAll('[data-retoauto]').forEach(b=>b.addEventListener('click', async ()=>{
+    const log = await getRetoLog(aid), lunes = weekOfISO(), prev = log.semanas[lunes];
+    if(!prev){ toast('Esta semana no hay reto'); return; }
+    if(Object.keys(prev.marcas || {}).length && !confirm('Esta semana ya hay progreso. ¿Quitar el reto igualmente?')) return;
+    delete log.semanas[lunes];
+    await saveRetoLog(aid, log); toast('Reto quitado'); renderKeepScroll();
+  }));
+}
+
+// ---------- SNACKS POR CANTIDAD (plan Hábitos) ----------
+// En Hábitos el Snack es, para algunas personas, todo el entrenamiento: se cuenta cuántos se hacen cada día.
+function snackN(log, f){ const e = log.dias[f]; return e && e.hecho ? Math.max(1, e.veces || 1) : 0; }
+function tplSnackCardHabitos(athleteId, log, r, cfg, mat){
+  const dur = cfg.rondas*cfg.work + (cfg.rondas-1)*cfg.rest, hoy = todayISO(), n = snackN(log, hoy), meta = snackMetaDe(log);
+  const min = k=>Math.round(k*dur/60), editando = !meta || !!state.snackMetaEdit, cumple = meta ? n >= meta : n > 0;
+  const lunes = weekOfISO(); let totSem = 0, diasOk = 0;
+  const celdas = [];
+  for(let i = 0; i < 7; i++){ const f = sumaDiasISO(lunes, i), k = snackN(log, f), ok = snackCumple(log, f); totSem += k; if(ok) diasOk++;
+    celdas.push(`<span class="snack-dia ${ok ? 'hecho' : (k ? 'parcial' : '')} ${f === hoy ? 'hoy' : ''} ${f > hoy ? 'futuro' : ''}"><i>${'LMXJVSD'[i]}</i><b>${k || ''}</b></span>`); }
+  const falta = Math.max(0, meta - n), d = r.actual;
+  let estado;
+  if(!meta) estado = n ? `Hoy: <b>${n} snack${n === 1 ? '' : 's'}</b> · ${min(n)} min de movimiento` : 'Hoy todavía ninguno';
+  else if(n >= meta) estado = `Objetivo de hoy cumplido: <b>${n} snack${n === 1 ? '' : 's'}</b> · ${min(n)} min de movimiento${d ? ` · racha de ${d} día${d === 1 ? '' : 's'}` : ''}`;
+  else if(n) estado = `Hoy: <b>${n} de ${meta}</b> · te ${falta === 1 ? 'falta 1' : 'faltan ' + falta} para sumar el día a tu racha`;
+  else estado = `Hoy todavía ninguno · objetivo: ${meta} snack${meta === 1 ? '' : 's'}${d ? ` · tu racha es de ${d} día${d === 1 ? '' : 's'}` : ''}`;
+  const picker = editando ? `<div class="snack-metapick">
+      <p class="snack-estado" style="margin:0 0 4px;color:var(--ink);"><b>${meta ? 'Cambiar mi objetivo diario' : '¿Cuántos snacks quieres hacer cada día?'}</b></p>
+      <p class="snack-nota" style="margin:0 0 8px;">Elige un objetivo que puedas cumplir casi siempre: la llama de tu racha solo suma los días en que lo cumples. Con 2 o 3 ya te mueves unos ${min(2)}–${min(3)} min.</p>
+      <div class="snack-metabtns">${[1, 2, 3, 4, 5, 6].map(k=>`<button type="button" class="${k === meta ? 'sel' : ''}" data-snackmeta="${k}"><b>${k}</b><small>${min(k)} min</small></button>`).join('')}</div>
+      ${meta ? '<button class="snack-info-link" data-snackmetacerrar="1">Cancelar</button>' : ''}
+    </div>` : '';
+  return `<div class="card snack-card ${cumple ? 'hecho' : ''}">
+    <div class="snack-top">
+      <div><span class="snack-eyebrow">Snacks de movimiento</span><h2 style="margin:2px 0 0;">${Math.floor(dur/60)}:${String(dur%60).padStart(2, '0')} cada uno</h2></div>
+      <div class="snack-racha ${r.actual ? 'viva' : ''}" title="Racha actual: días seguidos con tu objetivo cumplido">${icFlama()}<b id="snackRachaNum">${r.actual}</b><span>día${r.actual === 1 ? '' : 's'}</span></div>
+    </div>
+    ${picker}
+    ${meta ? `<div class="snack-metadia" title="Objetivo de hoy: ${meta}">${Array.from({ length:meta }, (_, i)=>`<i class="${i < n ? 'on' : ''}"></i>`).join('')}${n >= meta ? `<em class="fl">${icFlama()}</em>` : ''}</div>` : ''}
+    <p class="snack-estado" style="margin:6px 0 4px;">${estado}</p>
+    ${meta && !editando ? `<p class="snack-nota" style="margin:0 0 4px;">Tu objetivo: ${meta} al día, unos ${min(meta)} min de movimiento. Cuentan también los que haces dentro de una sesión de estudio. <button class="snack-info-link" style="display:inline;margin:0;padding:0;" data-snackmetaedit="1">Cambiar objetivo</button></p>` : ''}
+    <div class="snack-sem">${celdas.join('')}</div>
+    <p class="snack-estado">Esta semana: <b>${totSem} snack${totSem === 1 ? '' : 's'}</b> · ${min(totSem)} min${meta ? ` · objetivo cumplido <b>${diasOk}</b> día${diasOk === 1 ? '' : 's'}` : ''}</p>
+    <button class="btn ${n ? 'ghost' : ''}" id="snackAbrirBtn" data-snackotro="${n ? 1 : 0}" style="width:100%;">${n ? 'Hacer otro snack' : 'Hacer mi primer snack de hoy'}</button>
+    <button class="snack-info-link" data-snackinfo="1">¿Para qué sirven los Snacks?</button>
+    ${materialLink(mat)}
+  </div>`;
+}
+
+// ---------- Progreso y ficha del entrenador en Hábitos ----------
+async function tplProgresoHabitos(athleteId){
+  const subs = [['retos', 'Retos'], ['snack', 'Snacks'], ['habitos', 'Hábitos']];
+  const sub = subs.some(x=>x[0] === state.progresoSub) ? state.progresoSub : 'retos';
+  let html = `<div class="sub-tabs">${subs.map(x=>`<button data-progresosub="${x[0]}" class="${sub === x[0] ? 'active' : ''}">${x[1]}</button>`).join('')}</div>`;
+  html += sub === 'snack' ? await tplSnackStats(athleteId, false) : (sub === 'habitos' ? await tplHabitos(athleteId) : await tplRetosHistorial(athleteId));
+  return html;
+}
+async function tplResumenHabitos(athleteId){
+  const hoy = todayISO();
+  const chip = (sub, etq, val)=>`<button type="button" class="res-chip" ${sub ? `data-irsub="${sub}"` : ''}><span>${etq}</span><b>${val}</b></button>`;
+  const rl = await getRetoLog(athleteId), e = rl.semanas[weekOfISO()], d = retoDefDe(e), pr = d ? retoProgreso(d, e, weekOfISO()) : null;
+  const sl = await getSnackLog(athleteId), r = snackRacha(sl);
+  let q = []; try{ q = JSON.parse(await safeGet('quest-'+athleteId, true) || '[]') || []; }catch(_){}
+  const uq = q.length ? q[q.length-1] : null;
+  return `<div class="res-fila">
+    ${chip('cuestionarios', 'Cuestionario semanal', uq ? fechaCortaISO(uq.date || uq.weekOf) : '—')}
+    ${chip('retos', 'Reto de la semana', pr ? `${pr.valor}/${pr.meta}${pr.hecho ? ' ✓' : ''}` : '—')}
+    ${chip('snack', 'Snacks hoy', snackMetaDe(sl) ? snackN(sl, hoy) + '/' + snackMetaDe(sl) : snackN(sl, hoy))}
+    ${chip('snack', 'Racha de Snacks', r.actual + ' d')}
+  </div>`;
+}
+function quitaEntrenoPerfil(h){
+  return h.replace(/<div class="kpi-row">(?:\s*<div class="kpi">[\s\S]*?<\/div>)+\s*<\/div>/, '')
+          .replace(/<button class="task-banner[^"]*" id="(?:abrirTestsBtn|abrirCompBtn|abrirGymBtn)"[\s\S]*?<\/button>/g, '');
+}
+
 function tplPlanTag(atleta){ const p = planDe(atleta); return `<span class="mod-tag plan-tag plan-${p.id}">${escapeHtml(p.corto)}</span>`; }
 function tplAvisoCompeticion(at){
   const p = planDe(at);
@@ -1844,7 +2243,7 @@ function tplAvisoCompeticion(at){
 async function tplPlanAtletaCard(atleta){
   const p = planDe(atleta);
   return `<div class="card plan-card"><div class="row" style="justify-content:space-between;align-items:center;"><h2 style="margin:0;">Tu plan</h2>${tplPlanTag(atleta)}</div>
-    <p class="sj-sub"><b>${escapeHtml(p.nombre)}</b>: esto es lo que incluye.</p><ul class="plan-lista">${p.incluye.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>`;
+    <p class="sj-sub"><b>${escapeHtml(p.nombre)}</b>: esto es lo que incluye.</p><ul class="plan-lista">${p.incluye.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>${p.entrenamiento === false ? tplHabitosSubir() : ''}</div>`;
 }
 function esMenor(atleta){ return !!atleta && tienePerfil(atleta, 'menor'); }
 function intakeCamposDe(atleta){ return camposIntakeEfectivos(esMenor(atleta) ? 'menor' : 'adulto'); }
@@ -2864,17 +3263,37 @@ const TUTORIAL_STEPS = [
     body:'Tus datos, que puedes mantener al día tú mismo, y el estado de tu suscripción. Desde ahí puedes volver a ver esta guía cuando quieras.' }
 ];
 
+// Guía de uso del plan Hábitos: no hay Semana ni Sesión, así que no se cuenta nada de entrenamiento.
+const TUTORIAL_STEPS_HABITOS = [
+  { ic:()=>icPerson(), title:'Bienvenido a Umbral',
+    body:'Aquí ordenas tu día a día: hábitos, sueño, movimiento y estudio. Son 4 pantallas; te las enseño en un minuto.' },
+  { ic:()=>icCalendar(), title:'Hoy',
+    body:'Lo de cada día en un sitio: el reto de la semana, el registro de sueño (antes de dormir y al despertar; ahí marcas también tus hábitos), tus Snacks de movimiento, el cuestionario semanal de los sábados, las tareas que te mande tu entrenador y el calendario.' },
+  { ic:()=>icLibro(), title:'Estudio',
+    body:'Bloques de foco con descansos activos, con métodos respaldados por la ciencia. Ajusta la duración a tu manera y, en cada descanso, puedes hacer un Snack de movimiento.' },
+  { ic:()=>icChartUp(), title:'Progreso',
+    body:'Tus retos semanales y las semanas seguidas que los cumples, cuántos Snacks llevas y la constancia de tus hábitos.' },
+  { ic:()=>icPhone(), title:'Tenla siempre a mano', body:'__PHONE__' },
+  { ic:()=>icPerson(), title:'Perfil',
+    body:'Tus datos, tu plan (lo que incluye y cómo subir de plan), el ciclo menstrual y la guía nutricional. Desde ahí puedes volver a ver esta guía cuando quieras.' }
+];
+function tutorialPasos(){
+  if(!esHabitos(atletaActual())) return TUTORIAL_STEPS;
+  const tel = TUTORIAL_STEPS.find(x=>x.title === 'Tenla siempre a mano');
+  return TUTORIAL_STEPS_HABITOS.map(x=>x.body === '__PHONE__' && tel ? tel : x);
+}
 function renderTutorial(){
+  const PASOS = tutorialPasos();
   let ov = document.getElementById('tutorialOverlay');
   if(!ov){ ov = document.createElement('div'); ov.id='tutorialOverlay'; ov.className='tut-back'; document.body.appendChild(ov); }
   const i = state.tutorialStep || 0;
-  const s = TUTORIAL_STEPS[i];
-  const last = i === TUTORIAL_STEPS.length - 1;
+  const s = PASOS[i];
+  const last = i === PASOS.length - 1;
   ov.innerHTML = `<div class="tut-card">
     <div class="tut-ic">${s.ic()}</div>
     <h2>${s.title}</h2>
     <p>${s.body}</p>
-    <div class="tut-dots">${TUTORIAL_STEPS.map((_,n)=>`<i class="${n===i?'on':''}"></i>`).join('')}</div>
+    <div class="tut-dots">${PASOS.map((_,n)=>`<i class="${n===i?'on':''}"></i>`).join('')}</div>
     <div class="tut-actions">
       ${i>0?'<button class="btn ghost" id="tutPrev">Atrás</button>':'<button class="btn ghost" id="tutSkip">Saltar</button>'}
       <button class="btn" id="tutNext">${last?'Empezar':'Siguiente'}</button>
@@ -3007,10 +3426,16 @@ function renderNav(){
   const nav = document.getElementById('bottomNav');
   if(state.role==='atleta'){
     if(!state.athleteAsId){ nav.innerHTML=''; return; }
+    if(esHabitos(atletaActual())) normalizaTabHabitos();
     // Lo principal primero (plan, sesión del día, progreso). Los extras del día
     // a día (tareas del entrenador, registro de sueño, hábitos, Snack,
     // calendario) van juntos en Agenda.
-    const items = [
+    const items = esHabitos(atletaActual()) ? [
+      {key:'calendario', ic:icCalendar(), label:'Hoy'},
+      {key:'estudio', ic:icLibro(), label:'Estudio'},
+      {key:'progreso', ic:icChartUp(), label:'Progreso'},
+      {key:'perfil', ic:icPerson(), label:'Perfil'}
+    ] : [
       {key:'rutina', ic:icClipboard(), label:'Semana'},
       {key:'diario', ic:icDumbbell(), label:'Sesión'},
       {key:'progreso', ic:icChartUp(), label:'Progreso'},
@@ -3065,7 +3490,7 @@ function renderCoachAtletas(){
   html += `</div><div class="row" style="margin-top:12px;">
     <input type="text" id="newAthleteName" placeholder="Nombre del nuevo atleta">
     <label class="row" style="gap:6px;font-size:12.5px;white-space:nowrap;"><input type="checkbox" id="newAthleteMenor"> Menor de edad</label>
-<select id="newAthletePlan" style="min-width:110px;"><option value="health">Health</option><option value="alto_rendimiento">High Performance</option></select>
+<select id="newAthletePlan" style="min-width:110px;"><option value="health">Health</option><option value="alto_rendimiento">High Performance</option><option value="habitos">Hábitos</option></select>
     ${TENIS_ACTIVO?`<select id="newAthleteModalidad" style="min-width:100px;">
       <option value="gym">Gym</option>
       <option value="tenis">Tenis</option>
@@ -3293,7 +3718,11 @@ async function renderTabContent(){
     else if(mode==='intake') html = await tplIntake(el.dataset.athlete);
     else {
       const athleteId = el.dataset.athlete;
-      if(state.tab==='rutina') html = await tplRutinaAtleta(athleteId);
+      const atH = esHabitos(state.athletes.find(a=>a.id === athleteId));
+      if(atH) normalizaTabHabitos();
+      if(atH && state.tab === 'estudio') html = await tplEstudioCard(athleteId);
+      else if(atH && state.tab === 'progreso') html = await tplProgresoHabitos(athleteId);
+      else if(state.tab==='rutina') html = await tplRutinaAtleta(athleteId);
       else if(state.tab==='diario'){
         const ss = state.sesionSub || 'entreno';
         html = `<div class="sub-tabs">
@@ -3335,6 +3764,7 @@ async function renderTabContent(){
   bindResumen();
   bindSueno();
   bindEstudio();
+  bindRetos();
   renderNav();
   if(session && session.fullscreen) mountSessionOverlay(state.athleteAsId || state.selectedId);
 }
@@ -4240,9 +4670,63 @@ const SNACK_FAMILIAS = [
   ['isquios','movilidad','Espalda recta; nota la parte de atrás del muslo.',[[1,'Inclinación con espalda recta'],[2,'Isquios alternos con talón adelante']]],
   ['escapulas','movilidad','Mueve las escápulas, no los codos.',[[1,'Retracciones escapulares de pie'],[2,'Escápulas en cuadrupedia'],[3,'Y-T-W de pie']]]
 ];
+// ---------- MATERIAL EN CASA ----------
+// Cada familia con material lleva {mat:[…]}: sale solo si la atleta tiene AL MENOS UNO de esos materiales.
+// {carga:'l'|'m'} dice si lleva una pesa ligera o media de las que tenga; {sust:'x'} sustituye a la familia base 'x'.
+const MAT_P = ['mancuerna', 'kettlebell'], MAT_PD = ['mancuerna', 'kettlebell', 'discos'], MAT_PB = ['mancuerna', 'kettlebell', 'discos', 'barra'];
+const SNACK_FAMILIAS_MAT = [
+  // ----- COMBA -----
+  ['combareal','cardio','Saltos cortos sobre la punta del pie, muñecas sueltas.',[[1,'Comba a pies juntos, ritmo suave'],[2,'Comba alternando pies'],[3,'Comba rápida con rodillas altas']],{mat:['comba'],sust:'comba'}],
+  ['combalat','cardio','Salta ligero y aterriza suave.',[[2,'Comba con salto lateral de lado a lado'],[3,'Comba con tijera (un pie delante, otro detrás)']],{mat:['comba']}],
+  // ----- MANCUERNA / KETTLEBELL / DISCOS -----
+  ['goblet','fuerza','Pesa pegada al pecho, codos por dentro de las rodillas.',[[1,'Sentadilla goblet con pesa'],[2,'Sentadilla goblet con pausa abajo (2 s)'],[3,'Sentadilla goblet lenta (3 s bajando)']],{mat:MAT_PD,carga:'m'}],
+  ['remopesa','fuerza','Espalda plana; tira del codo hacia la cadera.',[[1,'Remo a una mano apoyada en una silla'],[2,'Remo a una mano con pausa arriba (2 s)'],[3,'Remo inclinado a una mano sin apoyo, cadera quieta']],{mat:MAT_P,carga:'m'}],
+  ['planchapesa','fuerza','Cadera quieta: solo se mueve el brazo.',[[1,'Plancha con rodillas pasando la pesa de una mano a otra'],[2,'Plancha alta pasando la pesa de lado a lado'],[3,'Plancha alta arrastrando la pesa por debajo del cuerpo']],{mat:MAT_PD,carga:'l'}],
+  ['snatch','cardio','La cadera lanza y el brazo acompaña; la pesa, cerca del cuerpo.',[[2,'Snatch a una mano, ritmo controlado'],[3,'Snatch alterno con cambio de mano arriba']],{mat:MAT_P,carga:'l'}],
+  ['swing','cardio','Bisagra de cadera: la pesa flota con el empuje, no es una sentadilla.',[[1,'Swing a dos manos hasta el pecho'],[2,'Swing a dos manos hasta la altura de los ojos'],[3,'Swing a una mano, con cambio a mitad']],{mat:MAT_P,carga:'m'}],
+  ['zancadapesa','fuerza','Paso largo, tronco erguido y pesa quieta.',[[1,'Zancada atrás con pesa al pecho'],[2,'Zancada atrás con pesa en una mano (cambia de lado)'],[3,'Zancada caminando con pesa en las manos']],{mat:MAT_P,carga:'m'}],
+  ['rumana','fuerza','Espalda larga; la cadera va hacia atrás y la pesa roza las piernas.',[[1,'Peso muerto rumano con pesa'],[2,'Peso muerto rumano a una pierna con pesa'],[3,'Peso muerto a una pierna con pesa y remo']],{mat:MAT_PD,carga:'m'}],
+  ['pressh','fuerza','Costillas abajo y glúteo apretado; empuja recto hacia arriba.',[[1,'Press de hombro a una mano, alterna'],[2,'Press de hombro con las dos manos a la vez'],[3,'Thruster: sentadilla y press']],{mat:MAT_PD,carga:'m'}],
+  ['tricepspesa','fuerza','Codos quietos y cerca de la cabeza.',[[1,'Extensión de tríceps por encima de la cabeza con una pesa'],[2,'Extensión de tríceps a una mano, alterna']],{mat:MAT_P,carga:'l'}],
+  ['giropeso','fuerza','Gira desde las costillas; la pesa acompaña.',[[1,'Giros rusos con pesa, pies apoyados'],[2,'Giros rusos con pesa, pies elevados'],[3,'Giros rusos con pesa, pies elevados y pausa a cada lado']],{mat:MAT_PD,carga:'l'}],
+  ['lenador','fuerza','Gira desde la cadera y los pies, con los brazos largos.',[[1,'Leñador de alto a bajo con pesa'],[2,'Leñador con pesa apoyando un solo pie'],[3,'Leñador rápido con pesa']],{mat:MAT_PD,carga:'l'}],
+  ['abdpeso','fuerza','Lumbar apoyada; sube con el abdomen, no con el cuello.',[[1,'Crunch con pesa al pecho'],[2,'Sit-up con pesa al pecho'],[3,'V-up con pesa en las manos']],{mat:MAT_PD,carga:'l'}],
+  ['granjero','fuerza','Hombros atrás y tronco alto; pasos cortos.',[[1,'Paseo del granjero con una pesa (maleta)'],[2,'Paseo del granjero con una pesa en cada mano']],{mat:MAT_P,carga:'m'}],
+  ['gluteopeso','fuerza','Empuja con el talón y aprieta el glúteo arriba.',[[1,'Puente de glúteo con pesa sobre la cadera'],[2,'Puente a una pierna con pesa'],[3,'Hip thrust con pesa y espalda sobre el sofá']],{mat:MAT_PB,carga:'m'}],
+  ['bulgarapesa','fuerza','Tronco algo inclinado, baja vertical.',[[2,'Sentadilla búlgara con pesas'],[3,'Sentadilla búlgara con pesas y pausa abajo']],{mat:MAT_P,carga:'m'}],
+  ['turco','fuerza','Ojos en la pesa; cada tramo, controlado.',[[2,'Medio levantamiento turco (hasta el codo) con pesa ligera'],[3,'Levantamiento turco completo con pesa ligera']],{mat:MAT_P,carga:'l'}],
+  ['ocho','fuerza','Tronco alto y pasa la pesa con control.',[[1,'Figura en 8 entre las piernas con pesa ligera'],[2,'Figura en 8 caminando'],[3,'Figura en 8 con zancada alterna']],{mat:MAT_P,carga:'l'}],
+  ['halo','movilidad','Costillas abajo; la pesa rodea la cabeza sin tocarla.',[[1,'Halo con pesa ligera'],[2,'Halo con pesa en zancada'],[3,'Halo con pesa arrodillado a una rodilla']],{mat:MAT_PD,carga:'l'}],
+  ['wgsp','movilidad','Cadera baja y pecho abierto en cada giro.',[[1,'Zancada con rotación y pesa al pecho'],[2,'Zancada profunda con rotación y pesa ligera']],{mat:MAT_P,carga:'l'}],
+  ['frontdisco','fuerza','Brazos largos y costillas abajo.',[[1,'Elevación frontal con disco'],[2,'Elevación frontal con disco y sentadilla']],{mat:['discos'],carga:'l'}],
+  // ----- BARRA -----
+  ['rdlbarra','fuerza','Espalda larga; la barra roza las piernas.',[[1,'Peso muerto rumano con barra'],[2,'Peso muerto rumano con barra y pausa abajo'],[3,'Peso muerto rumano con barra, 3 s bajando']],{mat:['barra']}],
+  ['remobarra','fuerza','Espalda plana; la barra sube hacia el ombligo.',[[1,'Remo inclinado con barra'],[2,'Remo inclinado con barra y pausa arriba'],[3,'Remo con barra desde el suelo, sin impulso']],{mat:['barra']}],
+  ['gmbarra','fuerza','Solo la barra: rodillas suaves y la cadera hacia atrás.',[[1,'Buenos días con barra ligera'],[2,'Buenos días con barra y pausa']],{mat:['barra']}],
+  ['pressbarra','fuerza','Costillas abajo y glúteo apretado.',[[2,'Press de hombro con barra'],[3,'Push press con barra']],{mat:['barra']}],
+  // ----- CINTA DE CORRER -----
+  ['cintavel','cardio','Zancada corta, sin agarrarte a las barras. Velocidad que controles y, en los 10 s de descanso, camina suave sin bajarte.',[[1,'Caminar rápido en cinta'],[2,'Trote suave en cinta'],[3,'Carrera rápida en cinta (a una velocidad que controles)']],{mat:['cinta']}],
+  ['cintacuesta','cardio','Tronco algo inclinado y paso firme. En el descanso, camina suave sin bajarte de la cinta.',[[1,'Caminata en cuesta (pendiente alta)'],[2,'Carrera suave en cuesta'],[3,'Carrera en cuesta con zancada corta y rápida']],{mat:['cinta']}],
+  // ----- BICICLETA -----
+  ['bici','cardio','Cadencia alta y hombros relajados.',[[1,'Pedaleo suave con resistencia baja'],[2,'Pedaleo rápido con resistencia media'],[3,'Sprint de pedaleo con resistencia alta']],{mat:['bicicleta']}],
+  ['bicipie','cardio','Peso en los pies y tronco estable.',[[2,'Pedaleo de pie con resistencia media'],[3,'Pedaleo de pie en cuesta (resistencia alta)']],{mat:['bicicleta']}],
+  // ----- BANDAS ELÁSTICAS -----
+  ['remobanda','fuerza','Junta las escápulas sin encoger los hombros.',[[1,'Remo con banda sentada'],[2,'Remo con banda a una mano'],[3,'Remo con banda en zancada']],{mat:['bandas']}],
+  ['pressbanda','fuerza','Cuerpo en bloque; la banda cruza la espalda.',[[1,'Press de pecho con banda por la espalda'],[2,'Press de pecho con banda y paso adelante'],[3,'Flexión con banda por la espalda']],{mat:['bandas']}],
+  ['sentbanda','fuerza','Empuja las rodillas contra la banda.',[[1,'Sentadilla con banda sobre las rodillas'],[2,'Sentadilla con banda y pausa abajo'],[3,'Sentadilla con banda y salto']],{mat:['bandas']}],
+  ['lateralbanda','fuerza','Pasos cortos y banda siempre tensa.',[[1,'Caminata lateral con banda en las rodillas'],[2,'Caminata lateral con banda en los tobillos'],[3,'Caminata lateral en sentadilla con banda']],{mat:['bandas']}],
+  ['pallof','fuerza','El tronco no gira: resiste la banda.',[[1,'Press Pallof con banda anclada'],[2,'Pallof con paso lateral'],[3,'Pallof con pausa de 3 s']],{mat:['bandas']}],
+  ['pullapart','fuerza','Hombros lejos de las orejas; abre desde la espalda.',[[1,'Aperturas con banda a la altura del pecho'],[2,'Aperturas con banda y pausa de 2 s'],[3,'Aperturas con banda y paso atrás']],{mat:['bandas']}],
+  ['puentebanda','fuerza','Empuja las rodillas hacia fuera contra la banda.',[[1,'Puente de glúteo con banda en las rodillas'],[2,'Puente a una pierna con banda'],[3,'Hip thrust con banda y pausa arriba']],{mat:['bandas']}],
+  ['patadabanda','fuerza','Cadera quieta: se mueve solo la pierna.',[[1,'Patada de glúteo con banda en cuadrupedia'],[2,'Patada de glúteo con banda de pie']],{mat:['bandas']}],
+  ['jacksbanda','cardio','Mantén la banda tensa al aterrizar.',[[2,'Jacks con banda en las rodillas'],[3,'Patinador con banda en las rodillas']],{mat:['bandas']}],
+  ['hombrobanda','movilidad','Agarre ancho; si te tira, ábrelo más.',[[1,'Dislocaciones de hombro con banda'],[2,'Dislocaciones con banda y sentadilla']],{mat:['bandas']}],
+  ['isquiobanda','movilidad','Pierna estirada y espalda apoyada; sin forzar.',[[1,'Isquios tumbada con banda en el pie'],[2,'Isquios con banda y pierna activa']],{mat:['bandas']}]
+];
 const SNACK_BANCO_BASE = (()=>{
   const l = [];
-  SNACK_FAMILIAS.forEach(([fam, cat, cue, vars])=>vars.forEach(([nivel, nom])=>l.push({ id:fam+'-'+nivel, fam, cat, nivel, nom, cue })));
+  SNACK_FAMILIAS.concat(SNACK_FAMILIAS_MAT).forEach(([fam, cat, cue, vars, opc])=>vars.forEach(([nivel, nom])=>l.push(Object.assign({ id:fam+'-'+nivel, fam, cat, nivel, nom, cue },
+    opc && opc.mat ? { mat:opc.mat, carga:opc.carga || '', sust:opc.sust || '' } : {}))));
   return l;
 })();
 let snackRng = Math.random;   // sustituible en pruebas
@@ -4259,7 +4743,9 @@ async function saveSnackCfg(c){ return safeSet('snack-config', JSON.stringify(c)
 async function getSnackBancoCfg(){
   let o = {}; try{ o = JSON.parse(await safeGet('snack-banco', true) || '{}') || {}; }catch(e){}
   const extra = limpiaLista(o.extra, 'sx').filter(e=>typeof e.nom === 'string' && e.nom.trim() && SNACK_CATS[e.cat])
-    .map(e=>({ id:String(e.id), fam:String(e.fam || e.id), cat:e.cat, nivel:[1,2,3].includes(+e.nivel) ? +e.nivel : 2, nom:e.nom.trim(), cue:typeof e.cue === 'string' ? e.cue : '', propio:true }));
+    .map(e=>({ id:String(e.id), fam:String(e.fam || e.id), cat:e.cat, nivel:[1,2,3].includes(+e.nivel) ? +e.nivel : 2, nom:e.nom.trim(), cue:typeof e.cue === 'string' ? e.cue : '', propio:true }))
+    .map(e0=>{ const src = (o.extra || []).find(x=>x && String(x.id) === e0.id) || {}, mat = (Array.isArray(src.mat) ? src.mat : []).filter(k=>MATERIAL_TIPOS.some(t=>t.k === k));
+      if(mat.length){ e0.mat = [...new Set(mat)]; e0.carga = ['l', 'm', 'p'].includes(src.carga) ? src.carga : ''; } return e0; });
   return { extra, off:Array.isArray(o.off) ? o.off.map(String) : [] };
 }
 async function saveSnackBancoCfg(b){ return safeSet('snack-banco', JSON.stringify({ extra:b.extra, off:b.off }), true); }
@@ -4279,6 +4765,119 @@ async function getSnackLog(athleteId){
   return o;
 }
 async function saveSnackLog(athleteId, log){ return safeSet('snack-'+athleteId, JSON.stringify(log), true); }
+
+// --- Material en casa (guardado en «material-<id>») ---
+// modo 'si': solo lo tiene o no · 'peso': lista de pesos (kg) y cuántos hay de cada uno · 'banda': resistencias y cuántas.
+const MATERIAL_TIPOS = [
+  { k:'comba', n:'Comba', modo:'si' },
+  { k:'mancuerna', n:'Mancuernas', modo:'peso' },
+  { k:'kettlebell', n:'Kettlebell (pesa rusa)', modo:'peso' },
+  { k:'barra', n:'Barra', modo:'peso' },
+  { k:'discos', n:'Discos', modo:'peso' },
+  { k:'cinta', n:'Cinta de correr', modo:'si' },
+  { k:'bicicleta', n:'Bicicleta (estática o de calle)', modo:'si' },
+  { k:'bandas', n:'Bandas elásticas', modo:'banda' }
+];
+const MATERIAL_RES = { ligera:'Ligera', media:'Media', fuerte:'Fuerte' };
+function materialKg(x){ return String(Math.round(x*100)/100).replace('.', ','); }
+function materialNombre(k){ const t = MATERIAL_TIPOS.find(x=>x.k === k); return t ? t.n : k; }
+function limpiaMaterial(o){
+  const m = { items:{}, otro:'' };
+  if(!o || typeof o !== 'object') return m;
+  const it = (o.items && typeof o.items === 'object') ? o.items : {};
+  MATERIAL_TIPOS.forEach(t=>{
+    const x = it[t.k]; if(!x || !x.on) return;
+    const r = { on:true };
+    if(t.modo === 'peso') r.pesos = (Array.isArray(x.pesos) ? x.pesos : []).map(p=>({ kg:Math.round((parseFloat(String(p && p.kg).replace(',', '.')) || 0)*100)/100, n:Math.min(99, Math.max(1, parseInt(p && p.n, 10) || 1)) })).filter(p=>p.kg > 0 && p.kg <= 500);
+    if(t.modo === 'banda') r.pesos = (Array.isArray(x.pesos) ? x.pesos : []).map(p=>({ res:MATERIAL_RES[p && p.res] ? p.res : 'media', n:Math.min(99, Math.max(1, parseInt(p && p.n, 10) || 1)) }));
+    m.items[t.k] = r;
+  });
+  m.otro = typeof o.otro === 'string' ? o.otro.trim().slice(0, 200) : '';
+  return m;
+}
+async function getMaterial(athleteId){ let o = null; try{ o = JSON.parse(await safeGet('material-'+athleteId, true) || 'null'); }catch(e){} return limpiaMaterial(o); }
+async function saveMaterial(athleteId, m){ return safeSet('material-'+athleteId, JSON.stringify(limpiaMaterial(m)), true); }
+function materialTiene(m, k){ return !!(m && m.items && m.items[k] && m.items[k].on); }
+function materialN(m){ return MATERIAL_TIPOS.filter(t=>materialTiene(m, t.k)).length; }
+function materialResumen(m){
+  const partes = MATERIAL_TIPOS.filter(t=>materialTiene(m, t.k)).map(t=>{
+    const x = m.items[t.k], p = x.pesos || [];
+    if(t.modo === 'peso') return t.n + (p.length ? ': ' + p.map(q=>`${materialKg(q.kg)} kg ×${q.n}`).join(', ') : '');
+    if(t.modo === 'banda') return t.n + (p.length ? ': ' + p.map(q=>`${MATERIAL_RES[q.res].toLowerCase()} ×${q.n}`).join(', ') : '');
+    return t.n;
+  });
+  if(m && m.otro) partes.push('Otro: ' + m.otro);
+  return partes.join(' · ');
+}
+// Deja solo lo que se puede hacer con el material: los ejercicios sin material salen siempre; los de material, si hay alguno de los que piden.
+// Un ejercicio con {sust} (la comba de verdad) retira a su versión sin material (la comba imaginaria).
+function snackBancoConMaterial(banco, m){
+  const sust = new Set();
+  const ok = banco.filter(e=>{ if(!e.mat) return true; if(e.mat.some(k=>materialTiene(m, k))){ if(e.sust) sust.add(e.sust); return true; } return false; });
+  return ok.filter(e=>e.mat || !sust.has(e.fam));
+}
+// Peso sugerido: de las pesas que tiene (las de los materiales que pide el ejercicio), una ligera ('l') o media ('m'); sube o baja un escalón con el nivel.
+function cargaSugerida(e, m){
+  if(!e || !e.mat || !e.carga) return null;
+  const kgs = [...new Set(e.mat.filter(k=>k !== 'barra' && materialTiene(m, k)).flatMap(k=>(m.items[k].pesos || []).map(p=>p.kg)))].sort((a, b)=>a - b);
+  if(!kgs.length) return null;
+  let i = e.carga === 'm' ? Math.floor((kgs.length - 1)/2) : (e.carga === 'p' ? kgs.length - 1 : 0);
+  if(e.nivel >= 3 && i < kgs.length - 1) i++; else if(e.nivel === 1 && i > 0) i--;
+  return kgs[i];
+}
+function snackConCarga(banco, m){
+  return banco.map(e=>{ const kg = cargaSugerida(e, m); return kg ? Object.assign({}, e, { nom:`${e.nom} · ${materialKg(kg)} kg`, kg }) : e; });
+}
+function materialLink(m){ const n = materialN(m); return `<button class="snack-info-link" data-snackmaterial="1">${n ? `Mi material: ${n} tipo${n === 1 ? '' : 's'} · cambiar` : '¿Qué material tienes en casa?'}</button>`; }
+async function tplMaterialCard(athleteId){
+  const m = await getMaterial(athleteId), txt = materialResumen(m);
+  return `<div class="card"><h2>Material en casa</h2>${txt ? `<p class="snack-estado" style="margin:0 0 10px;">${escapeHtml(txt)}</p>` : `<div class="empty" style="margin-bottom:10px;">No ha indicado material: sus Snacks son solo sin material.</div>`}
+    <button class="btn ghost small" data-snackmaterial="1">Editar material</button></div>`;
+}
+let matTmp = null;
+function materialOverlay(){ let o = document.getElementById('materialOverlay'); if(!o){ o = document.createElement('div'); o.id = 'materialOverlay'; o.className = 'snack-ov'; o.style.zIndex = 191; document.body.appendChild(o); } return o; }
+async function materialAbre(athleteId){ matTmp = { id:athleteId, m:JSON.parse(JSON.stringify(await getMaterial(athleteId))) }; materialPinta(); }
+function materialPinta(){
+  if(!matTmp) return;
+  const o = materialOverlay(), m = matTmp.m;
+  const fila = t=>{
+    const x = m.items[t.k], on = !!(x && x.on);
+    let det = '';
+    if(on && t.modo === 'peso') det = (x.pesos || []).map((p, i)=>`<div class="mat-peso"><input type="number" min="0" step="0.5" inputmode="decimal" placeholder="kg" value="${p.kg || ''}" data-matkg="${t.k}|${i}"><span>kg ×</span><input type="number" min="1" step="1" inputmode="numeric" value="${p.n || 1}" data-matn="${t.k}|${i}"><button type="button" class="btn ghost small" data-matdel="${t.k}|${i}" aria-label="Quitar">✕</button></div>`).join('')
+      + `<button type="button" class="btn ghost small mat-add" data-matadd="${t.k}">+ Añadir peso</button>`;
+    if(on && t.modo === 'banda') det = (x.pesos || []).map((p, i)=>`<div class="mat-peso"><select data-matres="${t.k}|${i}">${Object.keys(MATERIAL_RES).map(r=>`<option value="${r}" ${p.res === r ? 'selected' : ''}>${MATERIAL_RES[r]}</option>`).join('')}</select><span>×</span><input type="number" min="1" step="1" inputmode="numeric" value="${p.n || 1}" data-matn="${t.k}|${i}"><button type="button" class="btn ghost small" data-matdel="${t.k}|${i}" aria-label="Quitar">✕</button></div>`).join('')
+      + `<button type="button" class="btn ghost small mat-add" data-matadd="${t.k}">+ Añadir banda</button>`;
+    return `<div class="mat-fila"><label class="mat-tiene"><input type="checkbox" data-mattipo="${t.k}" ${on ? 'checked' : ''}> ${escapeHtml(t.n)}</label>${det}</div>`;
+  };
+  o.innerHTML = `<div class="snack-in"><div class="snack-bar"><span class="snack-eyebrow">Snack de movimiento</span><button class="btn ghost small" id="matCerrar">Cerrar</button></div>
+    <h2 class="snack-h">¿Qué material tienes?</h2>
+    <p class="si-intro">Marca lo que tengas en casa, con cuántos y de qué peso. Tus Snacks incluirán muchos más ejercicios y te sugeriremos el peso. Elige pesos con los que puedas mantener una buena técnica durante 20 segundos. Si no marcas nada, saldrán solo ejercicios sin material.</p>
+    ${MATERIAL_TIPOS.map(fila).join('')}
+    <div class="mat-fila"><label class="field-label" for="matOtro">Otro material</label><input type="text" id="matOtro" maxlength="200" placeholder="TRX, fitball, step, rueda abdominal…" value="${escapeHtml(m.otro || '')}" style="width:100%;"><p class="snack-nota" style="margin:6px 0 0;">Esto lo ve tu entrenador; no cambia los ejercicios por sí solo.</p></div>
+    <div class="row" style="gap:8px;margin-top:14px;"><button class="btn" id="matGuardar" style="flex:1;">Guardar material</button></div></div>`;
+  const cierra = ()=>{ const e = document.getElementById('materialOverlay'); if(e) e.remove(); matTmp = null; };
+  o.querySelector('#matCerrar').addEventListener('click', cierra);
+  o.querySelectorAll('[data-mattipo]').forEach(c=>c.addEventListener('change', ()=>{
+    const k = c.dataset.mattipo, t = MATERIAL_TIPOS.find(x=>x.k === k);
+    if(c.checked){ m.items[k] = { on:true }; if(t.modo === 'peso') m.items[k].pesos = [{ kg:'', n:1 }]; if(t.modo === 'banda') m.items[k].pesos = [{ res:'media', n:1 }]; }
+    else delete m.items[k];
+    materialPinta();
+  }));
+  const par = v=>{ const a = v.split('|'); return [a[0], parseInt(a[1], 10)]; };
+  o.querySelectorAll('[data-matadd]').forEach(b=>b.addEventListener('click', ()=>{ const k = b.dataset.matadd, t = MATERIAL_TIPOS.find(x=>x.k === k); m.items[k].pesos.push(t.modo === 'banda' ? { res:'media', n:1 } : { kg:'', n:1 }); materialPinta(); }));
+  o.querySelectorAll('[data-matdel]').forEach(b=>b.addEventListener('click', ()=>{ const [k, i] = par(b.dataset.matdel); m.items[k].pesos.splice(i, 1); materialPinta(); }));
+  o.querySelectorAll('[data-matkg]').forEach(inp=>inp.addEventListener('input', ()=>{ const [k, i] = par(inp.dataset.matkg); m.items[k].pesos[i].kg = inp.value; }));
+  o.querySelectorAll('[data-matn]').forEach(inp=>inp.addEventListener('input', ()=>{ const [k, i] = par(inp.dataset.matn); m.items[k].pesos[i].n = inp.value; }));
+  o.querySelectorAll('[data-matres]').forEach(sel=>sel.addEventListener('change', ()=>{ const [k, i] = par(sel.dataset.matres); m.items[k].pesos[i].res = sel.value; }));
+  o.querySelector('#matOtro').addEventListener('input', e=>{ m.otro = e.target.value; });
+  o.querySelector('#matGuardar').addEventListener('click', async ()=>{
+    const id = matTmp.id, limpio = limpiaMaterial(m);
+    await saveMaterial(id, limpio);
+    // El Snack de hoy aún no empezado se rehace con el banco nuevo.
+    try{ const log = await getSnackLog(id); if(log.hoy && !snackHecho(log, todayISO())){ log.hoy = null; await saveSnackLog(id, log); } }catch(_){}
+    cierra(); toast(materialN(limpio) ? 'Material guardado' : 'Sin material: solo ejercicios sin material'); renderKeepScroll();
+  });
+}
 
 // --- Sorteo del Tabata ---
 function snackBaraja(a){ const l = a.slice(); for(let i = l.length-1; i > 0; i--){ const j = Math.floor(snackRng()*(i+1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
@@ -4337,28 +4936,32 @@ function snackRecientes(log, hoy, dias){
 }
 // --- Racha ---
 function snackHecho(log, fecha){ const e = log.dias[fecha]; return !!(e && e.hecho); }
+// Objetivo diario de Snacks (lo elige cada persona; sin elegir = 1): el día solo suma a la racha si llega a su objetivo.
+// Cada día guarda el objetivo que tenía, así que cambiarlo no reescribe el pasado.
+function snackMetaDe(log){ const m = parseInt(log && log.meta, 10); return m >= 1 ? Math.min(6, m) : 0; }
+function snackCumple(log, fecha){ const e = log.dias[fecha]; if(!e || !e.hecho) return false; return Math.max(1, parseInt(e.veces, 10) || 1) >= Math.max(1, parseInt(e.meta, 10) || 1); }
 // Racha con «Cheat Day»: un día saltado al mes no la rompe (se gasta solo, como el protector de racha de Duolingo).
 // Se calcula hacia delante desde el primer Snack: el Cheat Day del mes lo consume el primer fallo de ese mes.
 function snackRacha(log, hoy){
   hoy = hoy || todayISO();
   const paso = (iso, n)=>{ const d = new Date(iso+'T00:00:00'); d.setDate(d.getDate()+n); return fechaLocalISO(d); };
-  const fechas = Object.keys(log.dias).filter(f=>snackHecho(log, f) && f <= hoy).sort();
-  const hechoHoy = snackHecho(log, hoy);
+  const fechas = Object.keys(log.dias).filter(f=>snackCumple(log, f) && f <= hoy).sort();
+  const hechoHoy = snackHecho(log, hoy), cumpleHoy = snackCumple(log, hoy);
   let run = 0, mejor = 0; const cheats = [], usados = new Set();
   if(fechas.length){
     for(let f = fechas[0], g = 0; f <= hoy && g < 5000; f = paso(f, 1), g++){
-      if(snackHecho(log, f)){ run++; if(run > mejor) mejor = run; continue; }
+      if(snackCumple(log, f)){ run++; if(run > mejor) mejor = run; continue; }
       if(f === hoy) break;                       // el día de hoy aún no ha terminado
       const mes = f.slice(0, 7);
       const sig = paso(f, 1);                    // solo se gasta si de verdad salva la racha
-      if(run > 0 && !usados.has(mes) && (sig === hoy || snackHecho(log, sig))){ usados.add(mes); cheats.push(f); }
+      if(run > 0 && !usados.has(mes) && (sig === hoy || snackCumple(log, sig))){ usados.add(mes); cheats.push(f); }
       else run = 0;
     }
   }
   const lunes = lunesDe(hoy);
-  const semana = [0,1,2,3,4,5,6].map(i=>{ const f = paso(lunes, i); return { fecha:f, hecho:snackHecho(log, f), cheat:cheats.includes(f), hoy:f === hoy, futuro:f > hoy }; });
+  const semana = [0,1,2,3,4,5,6].map(i=>{ const f = paso(lunes, i); return { fecha:f, hecho:snackCumple(log, f), cheat:cheats.includes(f), hoy:f === hoy, futuro:f > hoy }; });
   const mesHoy = hoy.slice(0, 7), cheatMes = cheats.find(f=>f.startsWith(mesHoy)) || null;
-  return { actual:run, mejor, total:fechas.length, hechoHoy, semana, cheats, cheatDisponible:!usados.has(mesHoy), cheatMes };
+  return { actual:run, mejor, total:fechas.length, hechoHoy, cumpleHoy, semana, cheats, cheatDisponible:!usados.has(mesHoy), cheatMes };
 }
 const SNACK_HITOS = [7, 14, 21, 30, 50, 75, 100, 150, 200, 365];
 const SNACK_HITO_TXT = { 7:'¡Una semana entera!', 21:'¡21 días seguidos!', 30:'¡Un mes entero!' };
@@ -4491,6 +5094,8 @@ function tplSnackSemana(r){
 }
 async function tplSnackCard(athleteId){
   const log = await getSnackLog(athleteId), r = snackRacha(log), cfg = await getSnackCfg();
+  const mat = await getMaterial(athleteId);
+  if(esHabitos(state.athletes.find(a=>a.id === athleteId))) return tplSnackCardHabitos(athleteId, log, r, cfg, mat);
   const dur = cfg.rondas*cfg.work + (cfg.rondas-1)*cfg.rest;
   const sig = snackSiguienteHito(r.actual);
   const estado = r.hechoHoy ? `Hecho hoy${sig ? ` · te faltan ${sig - r.actual} para los ${sig} días` : ''}`
@@ -4505,6 +5110,7 @@ async function tplSnackCard(athleteId){
     <p class="snack-cheat ${r.cheatDisponible?'':'usado'}"><b>Cheat Day</b> ${r.cheatDisponible ? 'disponible este mes: si un día fallas, tu racha se mantiene.' : `usado el ${fechaCortaISO(r.cheatMes)}. Vuelves a tener uno el mes que viene.`}</p>
     <button class="btn ${r.hechoHoy?'ghost':''}" id="snackAbrirBtn" style="width:100%;">${r.hechoHoy ? 'Repetir el de hoy' : 'Ver el Snack de hoy'}</button>
     <button class="snack-info-link" data-snackinfo="1">¿Para qué sirven los Snacks?</button>
+    ${materialLink(mat)}
   </div>`;
 }
 
@@ -4530,11 +5136,12 @@ function snackConfeti(grande){
 // opts.directo: lo lanza el módulo de Estudio dentro de un descanso: sin pantalla previa, sin música propia ni preguntas finales; avisa con opts.alTerminar(hecho).
 async function snackAbre(athleteId, opts){
   opts = opts || {};
-  const [banco, cfg, log, musica] = [await snackBancoActivo(), await getSnackCfg(), await getSnackLog(athleteId), await getSnackMusica()];
+  const [banco0, cfg, log, musica] = [await snackBancoActivo(), await getSnackCfg(), await getSnackLog(athleteId), await getSnackMusica()];
+  const mat = await getMaterial(athleteId), banco = snackConCarga(snackBancoConMaterial(banco0, mat), mat);
   const hoy = todayISO(), prefs = snackPrefs();
   const suenoManana = sueDerivado((await getSuenoLog(athleteId)).dias[hoy]).tieneManana;
   let plan = null;
-  if(log.hoy && log.hoy.fecha === hoy && Array.isArray(log.hoy.ids) && log.hoy.nivel === log.nivel){
+  if(!opts.otro && log.hoy && log.hoy.fecha === hoy && Array.isArray(log.hoy.ids) && log.hoy.nivel === log.nivel){
     const p = log.hoy.ids.map(id=>banco.find(e=>e.id === id)).filter(Boolean);
     if(p.length === cfg.rondas) plan = p;
   }
@@ -4639,14 +5246,16 @@ function snackPinta(){
     return;
   }
   // fase 'fin': racha y preguntas
-  const r = snackRacha(R.log, R.hoy), hito = snackHito(r.actual), e = R.log.dias[R.hoy] || {};
+  const r = snackRacha(R.log, R.hoy), e = R.log.dias[R.hoy] || {};
+  const metaF = Math.max(1, snackMetaDe(R.log)), nF = snackN(R.log, R.hoy), faltaF = metaF - nF, cumpleF = faltaF <= 0, hito = cumpleF ? snackHito(r.actual) : null;
   const escala = (id, etq, bajo, alto)=>`<div class="q-item"><p>${etq}</p>
     <div class="scale" data-snackq="${id}">${[1,2,3,4,5].map(n=>`<button data-val="${n}" class="${e[id]===n?'sel':''}">${n}</button>`).join('')}</div>
     <div class="scale-labels"><span>1 · ${bajo}</span><span>5 · ${alto}</span></div></div>`;
   o.innerHTML = `<div class="snack-in">
     <div class="snack-fin">
-      <div class="snack-racha grande viva">${icFlama()}<b>${r.actual}</b><span>día${r.actual===1?'':'s'} seguido${r.actual===1?'':'s'}</span></div>
-      <h2 class="snack-h" style="text-align:center;">${hito ? (SNACK_HITO_TXT[hito] || `¡${hito} días de racha!`) : 'Snack completado'}</h2>
+      <div class="snack-racha grande ${cumpleF ? 'viva' : ''}">${icFlama()}<b>${r.actual}</b><span>día${r.actual===1?'':'s'} seguido${r.actual===1?'':'s'}</span></div>
+      <h2 class="snack-h" style="text-align:center;">${hito ? (SNACK_HITO_TXT[hito] || `¡${hito} días de racha!`) : (cumpleF && nF === metaF && metaF > 1 ? '¡Objetivo de hoy cumplido!' : 'Snack completado')}</h2>
+      ${cumpleF ? '' : `<p class="snack-estado" style="text-align:center;margin:0 0 10px;">Llevas <b>${nF} de ${metaF}</b> snacks de hoy. Te ${faltaF === 1 ? 'falta 1' : 'faltan ' + faltaF} para sumar el día a tu racha.</p>`}
       ${tplSnackSemana(r)}
     </div>
     <div class="snack-preg" id="snackPreg">
@@ -4758,13 +5367,14 @@ async function snackTermina(){
   const previo = Object.assign({}, log.dias[R.hoy] || {});
   log.dias[R.hoy] = Object.assign({}, previo, { hecho:true, ts:Date.now(), ids:R.plan.map(e=>e.id), fams:R.plan.map(e=>e.fam), nivel:log.nivel,
     rondas:R.plan.length, work:R.cfg.work, rest:R.cfg.rest, veces:(previo.veces||0)+1 });
+  if(snackMetaDe(log)) log.dias[R.hoy].meta = snackMetaDe(log);       // el objetivo que tenía ese día
   if(R.directo) log.dias[R.hoy].est = (previo.est || 0) + 1;     // hecho dentro de una sesión de estudio
   if(R.cancion && R.musicaOn) log.dias[R.hoy].cancion = R.cancion.nombre || '';
   await saveSnackLog(R.athleteId, log);
   R.log = log;
   if(R.directo){ snackCierra(); return; }
   snackPinta();
-  if(!previo.veces) snackConfeti(!!snackHito(snackRacha(log, R.hoy).actual));
+  if((previo.veces||0)+1 === Math.max(1, snackMetaDe(log))) snackConfeti(!!snackHito(snackRacha(log, R.hoy).actual));   // confeti al llegar al objetivo del día
 }
 function snackCierra(){
   const R = snackRun, cb = (R && R.directo) ? R.alTerminar : null, termino = !!(R && R.fase === 'fin');
@@ -5181,6 +5791,7 @@ async function tplSnackStats(athleteId, esCoach){
       <div><b>${r.total}</b><span>Snacks hechos</span></div>
       <div><b>${SNACK_NIVELES[log.nivel]}</b><span>intensidad</span></div>
     </div>
+    ${snackMetaDe(log) ? `<p class="snack-nota" style="margin-top:8px;">Objetivo diario: <b>${snackMetaDe(log)} snack${snackMetaDe(log) === 1 ? '' : 's'}</b>. Un día solo suma a la racha si lo cumple.</p>` : (esCoach ? '<p class="snack-nota" style="margin-top:8px;">Objetivo diario: sin elegir (cuenta 1 al día).</p>' : '')}
     <p class="snack-nota" style="margin-top:8px;">Cheat Day de este mes: ${r.cheatDisponible ? 'sin usar' : 'usado el '+fechaCortaISO(r.cheatMes)}${r.cheats.length ? ` · usados en total: ${r.cheats.length}` : ''}.</p>
     ${tplSnackSemana(r)}`;
   if(!r.total){ html += `<div class="empty" style="margin-top:12px;">${esCoach ? 'Todavía no ha hecho ningún Snack.' : 'Cuando hagas tu primer Snack verás aquí tu evolución semanal.'}</div></div>`; return html; }
@@ -5213,7 +5824,8 @@ async function pintaRachasLista(){
       const fechas = Object.keys(log.dias).filter(f=>snackHecho(log, f)).sort(), ult = fechas[fechas.length-1];
       const atras = ult ? diasEntre(ult, todayISO()) : null;
       let estado, clase;
-      if(r.hechoHoy){ estado = 'hoy ✓'; clase = 'ok'; }
+      if(r.cumpleHoy){ estado = 'hoy ✓'; clase = 'ok'; }
+      else if(r.hechoHoy){ estado = 'hoy parcial'; clase = 'pend'; }      // tiene objetivo diario y aún no lo ha cumplido
       else if(atras === null){ estado = 'sin empezar'; clase = 'nada'; }
       else if(atras <= 1){ estado = 'pendiente'; clase = 'pend'; }
       else { estado = `hace ${atras} d`; clase = 'alerta'; }
@@ -5338,14 +5950,33 @@ function resumenHabitos(defs, log, desde, hasta, pd, ph, limite){
   }).filter(it=>it.n > 0);
   return { n:defs.length, dias, serie, diasReg:reg.length, diasPosibles:hasta2.length, media:mediaInf(reg), items };
 }
+// Para Hábitos el resumen añade los retos de las semanas del periodo y los snacks totales (no solo los días con snack).
 async function datosResumen(athleteId, tipo, ref, hoy){
+  const D = await datosResumenBase(athleteId, tipo, ref, hoy);
+  const at = state.athletes.find(a=>a.id === athleteId), hh = hoy || todayISO();
+  D.esHab = esHabitos(at);
+  const rl = await getRetoLog(athleteId), sl = await getSnackLog(athleteId), cfg = await getSnackCfg();
+  const lista = [], desde = lunesDe(D.per.desde);
+  Object.keys(rl.semanas).sort().filter(k=>k >= desde && k <= D.per.hasta && k <= hh).forEach(k=>{
+    const e = rl.semanas[k], d = retoDefDe(e); if(!d) return;
+    const pr = retoProgreso(d, e, k);
+    lista.push({ lunes:k, titulo:d.titulo, modo:d.modo, unidad:d.unidad, valor:pr.valor, meta:pr.meta, pct:pr.pct, hecho:pr.hecho });
+  });
+  D.retos = { lista, total:lista.length, cumplidos:lista.filter(x=>x.hecho).length };
+  let n = 0; for(let f = D.per.desde; f <= D.per.hasta && f <= hh; f = sumaDiasISO(f, 1)) n += snackN(sl, f);
+  D.snackTot = n; D.snackMin = Math.round(n*(cfg.rondas*cfg.work + (cfg.rondas-1)*cfg.rest)/60);
+  D.snackMeta = snackMetaDe(sl); D.snackCumple = 0;
+  for(let f = D.per.desde; f <= D.per.hasta && f <= hh; f = sumaDiasISO(f, 1)) if(snackCumple(sl, f)) D.snackCumple++;
+  return D;
+}
+async function datosResumenBase(athleteId, tipo, ref, hoy){
   hoy = hoy || todayISO();
   const at = state.athletes.find(a=>a.id === athleteId) || {};
   const per = resPeriodo(tipo, ref), prev = resPeriodo(tipo, resMueve(tipo, ref, -1));
   const d = await datosInforme(athleteId), sl = await getSnackLog(athleteId);
   const ahora = filaResumen(d, sl, per.desde, per.hasta), antes = filaResumen(d, sl, prev.desde, prev.hasta);
   const rac = snackRacha(sl, per.hasta < hoy ? per.hasta : hoy), dias = [];
-  for(let f = per.desde; f <= per.hasta; f = sumaDiasISO(f, 1)) dias.push({ fecha:f, hecho:snackHecho(sl, f), cheat:rac.cheats.includes(f), futuro:f > hoy });
+  for(let f = per.desde; f <= per.hasta; f = sumaDiasISO(f, 1)) dias.push({ fecha:f, hecho:snackCumple(sl, f), cheat:rac.cheats.includes(f), futuro:f > hoy });
   const sesiones = d.journal.filter(e=>e.date >= per.desde && e.date <= per.hasta).sort((a,b)=>String(a.date).localeCompare(String(b.date)))
     .map(e=>({ fecha:e.date, tipo:tipoDeSesion(e), min:Math.round((e.durationSeconds||0)/60), rpe:typeof e.overallRPE === 'number' ? e.overallRPE : null, carga:typeof e.fatigueScore === 'number' ? Math.round(e.fatigueScore) : null }));
   let cargaRel = null;
@@ -5391,7 +6022,8 @@ function resLectura(D){
   if(A.ses > 0){
     const dif = B.ses > 0 ? A.ses - B.ses : null;
     o.push(`${A.ses} ${A.ses === 1 ? 'sesión registrada' : 'sesiones registradas'}${A.rpe !== null ? ` con un RPE medio de ${f1(A.rpe)}` : ''}${dif === null ? '' : (dif > 0 ? `, ${dif} más que ${ant}` : (dif < 0 ? `, ${-dif} menos que ${ant}` : `, igual que ${ant}`))}.`);
-  } else o.push('No hay sesiones registradas en este periodo.');
+  } else if(!D.esHab) o.push('No hay sesiones registradas en este periodo.');
+  if(D.esHab && D.retos && D.retos.total) o.push(`Retos semanales: ${D.retos.cumplidos} de ${D.retos.total} cumplidos${D.snackTot ? `, y ${D.snackTot} snacks de movimiento (${D.snackMin} min en total${D.snackMeta ? `; su objetivo de ${D.snackMeta} al día, cumplido ${D.snackCumple} ${D.snackCumple === 1 ? 'día' : 'días'}` : ''})` : ''}.`);
   const e = D.escala, tr = (k, nom)=>{ const dl = resDelta(B[k], A[k]); if(dl === null || Math.abs(dl) < 0.3) return;
     o.push(`${nom} ${dl > 0 ? 'ha subido' : 'ha bajado'} ${f1(Math.abs(resEsc(dl, e)))} puntos frente ${antA}.`); };
   if(D.sueno.noches < 3) tr('sueno', 'La calidad del sueño'); tr('fatiga', 'La puntuación de fatiga (más alto = menos fatiga)');
@@ -5408,12 +6040,13 @@ function textoResumen(D){
   const L = [], A = D.ahora, mes = D.tipo === 'mes', e = D.escala, sn = D.sn, pri = String(D.nombre).split(' ')[0] || '';
   L.push(`*Umbral · ${mes ? 'Resumen mensual' : 'Resumen semanal'}${pri ? ' · '+pri : ''}*`, D.per.etiqueta + (D.semanaPlan ? ` (semana ${D.semanaPlan} de tu plan)` : ''), '');
   if(sn.posibles > 0 && sn.hechos > 0) L.push(`• Snacks de movimiento: ${sn.hechos} de ${sn.posibles} días${sn.racha.actual > 1 ? ` · racha actual de ${sn.racha.actual} días` : ''}.`);
-  L.push(A.ses > 0 ? `• Sesiones: ${A.ses}${A.rpe !== null ? ` · RPE medio ${nFmt(A.rpe, 1)}` : ''}${A.minutos ? ` · ${A.minutos} min en total` : ''}.` : '• Sesiones: ninguna registrada.');
+  if(D.esHab){ if(D.retos.total) L.push(`• Retos semanales: ${D.retos.cumplidos} de ${D.retos.total} cumplidos${D.retos.lista.length ? ' (' + D.retos.lista.map(r=>r.titulo + ' ' + r.valor + '/' + r.meta).join('; ') + ')' : ''}.`); if(D.snackTot) L.push(`• Snacks hechos: ${D.snackTot} (${D.snackMin} min de movimiento)${D.snackMeta ? `; objetivo de ${D.snackMeta} al día cumplido ${D.snackCumple} ${D.snackCumple === 1 ? 'día' : 'días'}` : ''}.`); }
+  else L.push(A.ses > 0 ? `• Sesiones: ${A.ses}${A.rpe !== null ? ` · RPE medio ${nFmt(A.rpe, 1)}` : ''}${A.minutos ? ` · ${A.minutos} min en total` : ''}.` : '• Sesiones: ninguna registrada.');
   if(D.sueno.noches >= 1) L.push(`• Sueño: ${nFmt(D.sueno.horas, 1)} h de media${D.sueno.calidad !== null ? ` · descanso ${nFmt(aEscala(D.sueno.calidad, 5, e), 1)}/${e}` : ''}${D.sueno.energia !== null ? ` · energía ${nFmt(aEscala(D.sueno.energia, 5, e), 1)}/${e}` : ''} (${D.sueno.noches} noche${D.sueno.noches === 1 ? '' : 's'}).`);
   const bien = [['sueno','Sueño'], ['fatiga','Fatiga (5 = sin fatiga)'], ['animo','Ánimo'], ['estres','Estrés (5 = sin estrés)']].filter(m=>A[m[0]] !== null && !(m[0] === 'sueno' && D.sueno.noches >= 1))
     .map(m=>{ const dl = resDelta(D.antes[m[0]], A[m[0]]), fl = dl === null || Math.abs(dl) < 0.2 ? '' : (dl > 0 ? ' ↑' : ' ↓'); return `${m[1]} ${nFmt(aEscala(A[m[0]], 5, e), 1)}/${e}${fl}`; });
   if(bien.length) L.push('• ' + bien.join(' · '));
-  if(mes && A.carga !== null) L.push(`• Carga media: ${A.carga} por semana.`);
+  if(mes && A.carga !== null && !D.esHab) L.push(`• Carga media: ${A.carga} por semana.`);
   if(resSecOn(D, 'habitos') && D.habitos && D.habitos.items.length && D.habitos.diasReg > 0){ const H = D.habitos; L.push(`• Hábitos: ${H.diasReg} de ${H.diasPosibles} días con registro${H.media !== null ? ` · media de ${nFmt(H.media, 1)} de ${H.n} cumplidos al día` : ''}.`); }
   if(resSecOn(D, 'estudio') && D.estudio && D.estudio.ses > 0) L.push(`• Estudio: ${D.estudio.ses} ${D.estudio.ses === 1 ? 'sesión' : 'sesiones'} · ${estHM(D.estudio.min)} de foco${D.estudio.conc !== null ? ` · concentración ${nFmt(D.estudio.conc, 1)}/5` : ''}${D.estudio.sn ? ` · ${D.estudio.sn} Snack${D.estudio.sn === 1 ? '' : 's'} en descansos` : ''}.`);
   const crV = resCrecVis(D);
@@ -5636,6 +6269,8 @@ async function resDibuja(D){
     ['Carga', A.carga !== null ? String(A.carga) : '—', D.cargaRel !== null ? `×${f1(D.cargaRel)} de tu media` : 'sRPE de la semana'],
     ['Hábitos', A.habitos !== null ? Math.round(A.habitos) + ' %' : '—', 'días cumplidos']
   ];
+  if(D.esHab) tarjetas.splice(2, 2, ['Retos', D.retos.total ? `${D.retos.cumplidos}/${D.retos.total}` : '—', D.retos.total ? 'semanas cumplidas' : 'sin reto en el periodo'],
+    ['Movimiento', String(D.snackTot), `snack${D.snackTot === 1 ? '' : 's'} · ${D.snackMin} min`]);
   const nT = tarjetas.length, gap = 8, wT = (RES_W - 80 - gap*(nT-1))/nT;
   tarjetas.forEach((t, i)=>resTarjeta(P, 40 + i*(wT + gap), y, wT, 70, t[0], t[1], t[2]));
   y += 70 + 14;
@@ -5693,6 +6328,19 @@ async function resDibuja(D){
   }
 
   // ===== Sueño y descanso =====
+  if(D.esHab && D.retos.lista.length){
+    asegura(60 + Math.min(D.retos.lista.length, 4)*30); y = resSec(P, nn(), 'Retos semanales', y);
+    D.retos.lista.forEach(r=>{
+      asegura(32);
+      const uni = r.modo === 'dias' ? (r.unidad === 'noches' ? 'noches' : 'días') : (r.unidad || '');
+      P.txt(r.titulo, 40, y + 9, { f:'sans', s:8.6, w:600 });
+      P.txt(`${r.valor} de ${r.meta} ${uni}${r.hecho ? ' · cumplido' : ''}`.replace(/ +/g, ' '), RES_W - 40, y + 9, { f:'mono', s:7.2, w:500, c:r.hecho ? RES_COL.ok : RES_COL.suave, al:'right' });
+      P.caja(40, y + 15, RES_W - 80, 5, 2.5, RES_COL.panel2, RES_COL.borde, 0.4);
+      if(r.pct > 0) P.caja(40, y + 15, Math.max(5, (RES_W - 80)*r.pct/100), 5, 2.5, r.hecho ? RES_COL.ok : RES_COL.oroClaro, r.hecho ? RES_COL.ok : RES_COL.oroClaro, 0.4);
+      y += 30;
+    });
+    y += 8;
+  }
   if(on('sueno')){
   if(mes) salto(hayS ? 170 : 600); else asegura(230);
   y = resSec(P, nn(), 'Sueño y descanso', y);
@@ -5761,7 +6409,7 @@ async function resDibuja(D){
   }
 
   // ===== Entrenamiento y progreso =====
-  if(on('entreno')){
+  if(on('entreno') && !D.esHab){
   salto(mes ? 420 : 430);
   asegura(80); y = resSec(P, nn(), 'Entrenamiento y progreso', y);
   if(mes){
@@ -5881,7 +6529,7 @@ async function resDibuja(D){
   }
 
   // ===== Balance (mensual: comparación) / Lectura =====
-  if(on('balance')){
+  if(on('balance') && !D.esHab){
   if(mes) salto(380); else asegura(120);
   y = resSec(P, nn(), mes ? 'Balance del mes' : 'En resumen', y);
   if(mes){
@@ -5968,7 +6616,7 @@ async function tplResumenPdf(athleteId){
     <p class="snack-nota" style="margin:0 0 10px;">Un documento con la plantilla de Umbral, listo para enviar por WhatsApp o correo. Puedes ver cómo queda, cambiar textos y quitar secciones antes de descargarlo. No incluye datos del ciclo.</p>
     <div class="res-seg" role="tablist"><button data-restipo="sem" class="${tipo === 'sem' ? 'sel' : ''}">Semanal</button><button data-restipo="mes" class="${tipo === 'mes' ? 'sel' : ''}">Mensual</button></div>
     <div class="res-nav"><button class="btn ghost small" data-resmueve="-1" aria-label="Periodo anterior">‹</button><div><b>${escapeHtml(D.per.etiqueta)}</b><span>${enCurso ? 'en curso: faltan días por registrar' : 'periodo completo'}</span></div><button class="btn ghost small" data-resmueve="1" aria-label="Periodo siguiente" ${resPeriodo(tipo, resMueve(tipo, ref, 1)).desde > hoy ? 'disabled' : ''}>›</button></div>
-    <div class="res-fila">${chip('Snacks', D.sn.posibles ? `${D.sn.hechos}/${D.sn.posibles}` : '—')}${chip('Sesiones', A.ses)}${chip(tipo === 'mes' ? 'Carga/sem' : 'Carga', A.carga !== null ? A.carga : '—')}${chip('Mejoras', D.crec.length)}</div>
+    <div class="res-fila">${chip('Snacks', D.sn.posibles ? `${D.sn.hechos}/${D.sn.posibles}` : '—')}${D.esHab ? chip('Retos', D.retos.total ? `${D.retos.cumplidos}/${D.retos.total}` : '—') + chip('Snacks totales', D.snackTot) : chip('Sesiones', A.ses) + chip(tipo === 'mes' ? 'Carga/sem' : 'Carga', A.carga !== null ? A.carga : '—') + chip('Mejoras', D.crec.length)}</div>
     <label class="field-label" style="margin-top:12px;">Tu mensaje (sale en el PDF y en el texto)</label>
     <textarea id="resNota" maxlength="700" placeholder="Una o dos frases: lo que has visto, lo que celebras, el ajuste para la próxima semana…" style="min-height:74px;width:100%;">${escapeHtml(D.nota)}</textarea>
     ${tipo === 'mes' ? `<label class="field-label" style="margin-top:10px;">Foco del próximo mes</label><textarea id="resFoco" maxlength="400" placeholder="Qué se prioriza el mes que viene" style="min-height:58px;width:100%;">${escapeHtml(D.foco)}</textarea>` : ''}
@@ -6738,7 +7386,7 @@ async function tplGaleriaSnack(){
   const filas = [];
   for(const a of state.athletes){ const r = snackRacha(await getSnackLog(a.id)); filas.push({ a, r }); }
   filas.sort((x,y)=>y.r.actual - x.r.actual);
-  html += filas.length ? filas.map(({a,r})=>`<div class="snack-fila-at"><span>${escapeHtml(a.name)}</span><span class="snack-racha mini ${r.actual?'viva':''}">${icFlama()}<b>${r.actual}</b></span><small>${r.hechoHoy ? 'hecho hoy' : 'hoy pendiente'} · mejor ${r.mejor} · total ${r.total}</small></div>`).join('')
+  html += filas.length ? filas.map(({a,r})=>`<div class="snack-fila-at"><span>${escapeHtml(a.name)}</span><span class="snack-racha mini ${r.actual?'viva':''}">${icFlama()}<b>${r.actual}</b></span><small>${r.cumpleHoy ? 'hecho hoy' : (r.hechoHoy ? 'hoy parcial' : 'hoy pendiente')} · mejor ${r.mejor} · total ${r.total}</small></div>`).join('')
     : `<div class="empty">Aún no hay atletas.</div>`;
   html += `</div>`;
   // Música
@@ -6775,7 +7423,7 @@ async function tplGaleriaSnack(){
     vars.sort((x,y)=>x.nivel-y.nivel);
     html += `<div class="snack-fam">${vars.map(e=>`<label class="snack-ex ${b.off.includes(e.id)?'off':''}">
       <input type="checkbox" data-snackact="${escapeHtml(e.id)}" ${b.off.includes(e.id)?'':'checked'}>
-      <span><b>${escapeHtml(e.nom)}</b><small>${SNACK_NIVELES[e.nivel]}${e.propio?' · tuyo':''}</small></span>
+      <span><b>${escapeHtml(e.nom)}</b><small>${SNACK_NIVELES[e.nivel]}${e.propio?' · tuyo':''}${e.mat ? `<i class="snack-etq-mat">${e.mat.map(materialNombre).join(' / ')}${e.carga ? ' · peso ' + { l:'ligero', m:'medio', p:'pesado' }[e.carga] : ''}</i>` : ''}</small></span>
       ${e.propio ? `<button class="btn ghost small" data-snackdelex="${escapeHtml(e.id)}">Eliminar</button>` : ''}</label>`).join('')}</div>`;
   });
   const famsCat = [...fams.entries()].map(([k, v])=>({ k, n:v[0].nom }));
@@ -6786,6 +7434,10 @@ async function tplGaleriaSnack(){
       <div><label class="field-label">Nivel</label><select id="snackNuevoNivel" style="width:100%;">${[1,2,3].map(n=>`<option value="${n}" ${n===2?'selected':''}>${SNACK_NIVELES[n]}</option>`).join('')}</select></div>
       <div class="full"><label class="field-label">Es una variante de (opcional)</label><select id="snackNuevoFam" style="width:100%;"><option value="">Ejercicio nuevo</option>${famsCat.map(f=>`<option value="${escapeHtml(f.k)}">${escapeHtml(f.n)}</option>`).join('')}</select></div>
       <div class="full"><label class="field-label">Indicación breve (opcional)</label><input type="text" id="snackNuevoCue" placeholder="Ej. Pecho alto y rodillas hacia fuera" style="width:100%;"></div>
+      <div class="full"><label class="field-label">Material necesario (opcional)</label><div class="snack-matsel">${MATERIAL_TIPOS.map(t=>`<label class="mat-chk"><input type="checkbox" data-snacknuevomat="${t.k}"> ${escapeHtml(t.n)}</label>`).join('')}</div>
+        <p class="snack-nota" style="margin:6px 0 0;">Si marcas varios, basta con que la atleta tenga uno. Sin marcar, sale para todas.</p></div>
+      <div class="full"><label class="field-label">Peso orientativo (opcional)</label><select id="snackNuevoCarga" style="width:100%;"><option value="">Sin peso</option><option value="l">Ligero</option><option value="m">Medio</option><option value="p">Pesado</option></select>
+        <p class="snack-nota" style="margin:6px 0 0;">Se sugiere con las pesas que tenga cada atleta: la más ligera, la media o la más pesada de las suyas, y sube o baja un escalón con el nivel.</p></div>
     </div>
     <button class="btn" id="snackNuevoBtn" style="margin-top:10px;">Añadir al banco</button>
   </div>`;
@@ -6823,8 +7475,17 @@ function snackInfoAbre(){
 }
 function bindSnack(){
   document.querySelectorAll('[data-snackinfo]').forEach(b=>b.addEventListener('click', snackInfoAbre));
+  document.querySelectorAll('[data-snackmaterial]').forEach(b=>b.addEventListener('click', ()=>materialAbre(state.athleteAsId || state.selectedId)));
+  document.querySelectorAll('[data-snackmeta]').forEach(b=>b.addEventListener('click', async ()=>{
+    const id = state.athleteAsId || state.selectedId, k = parseInt(b.dataset.snackmeta, 10); if(!id || !(k >= 1)) return;
+    const log = await getSnackLog(id); log.meta = Math.min(6, k);
+    const h = todayISO(); if(log.dias[h] && log.dias[h].hecho) log.dias[h].meta = log.meta;     // hoy ya cuenta con el objetivo nuevo; los días pasados no cambian
+    await saveSnackLog(id, log); state.snackMetaEdit = false; toast(`Objetivo: ${k} snack${k === 1 ? '' : 's'} al día`); renderKeepScroll();
+  }));
+  document.querySelectorAll('[data-snackmetaedit]').forEach(b=>b.addEventListener('click', ()=>{ state.snackMetaEdit = true; renderKeepScroll(); }));
+  document.querySelectorAll('[data-snackmetacerrar]').forEach(b=>b.addEventListener('click', ()=>{ state.snackMetaEdit = false; renderKeepScroll(); }));
   const abrir = document.getElementById('snackAbrirBtn');
-  if(abrir) abrir.addEventListener('click', ()=>snackAbre(state.athleteAsId || state.selectedId));
+  if(abrir) abrir.addEventListener('click', ()=>snackAbre(state.athleteAsId || state.selectedId, { otro: abrir.dataset.snackotro === '1' }));
   // --- entrenador ---
   const inp = document.getElementById('snackAudioInput');
   if(inp) inp.addEventListener('change', async ()=>{
@@ -6892,6 +7553,8 @@ function bindSnack(){
     const deFam = famSel ? SNACK_BANCO_BASE.concat(b.extra).find(e=>e.fam === famSel) : null;
     b.extra.push({ id, fam:deFam ? famSel : id, cat:deFam ? deFam.cat : cat, nivel:parseInt(document.getElementById('snackNuevoNivel').value, 10),
       nom:nom.slice(0,70), cue:document.getElementById('snackNuevoCue').value.trim().slice(0,90) });
+    const matSel = [...document.querySelectorAll('[data-snacknuevomat]:checked')].map(c=>c.dataset.snacknuevomat);
+    if(matSel.length){ const ult = b.extra[b.extra.length - 1]; ult.mat = matSel; ult.carga = document.getElementById('snackNuevoCarga').value; }
     await saveSnackBancoCfg(b); state.snackCat = cat; toast('Añadido al banco'); renderKeepScroll();
   });
 }
@@ -7054,7 +7717,7 @@ async function saveLeads(lista){ return safeSet('leads', JSON.stringify(lista), 
 // en la POSICIÓN de cada opción (campo `claves`), no en su texto: puedes reescribir una opción sin
 // romper la lógica.
 function textoPlanesDefecto(){
-  return Object.keys(PLANES).map(k=>{ const p = PLANES[k];
+  return Object.keys(PLANES).filter(k=>PLANES[k].enFiltro !== false).map(k=>{ const p = PLANES[k];
     return `**${p.nombre} · ${p.precio} €/mes${p.id === 'alto_rendimiento' ? ' (precio de lanzamiento)' : ''}.** ${p.incluye.join('. ')}.`;
   }).join('\n\n');
 }
@@ -11256,6 +11919,7 @@ function icsFor(call, athleteName){
 }
 
 async function tplCalendarioAtleta(athleteId){
+  const habC = esHabitos(state.athletes.find(a=>a.id === athleteId));
   const raw = await safeGet('call-'+athleteId, true);
   const call = raw ? JSON.parse(raw) : {};
   const qraw = await safeGet('quest-'+athleteId, true);
@@ -11295,8 +11959,9 @@ async function tplCalendarioAtleta(athleteId){
   }
 
   // ---- Agenda: primero lo del día a día ----
-  let html = `<div class="agenda-cab"><h2>Agenda</h2><p>${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</p></div>`;
+  let html = `<div class="agenda-cab"><h2>${habC ? 'Hoy' : 'Agenda'}</h2><p>${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</p></div>`;
   html += tplTareasBanner(await getTareas(athleteId));
+  html += await tplRetoCard(athleteId);
   html += await tplSuenoCard(athleteId);
   // Estado del check diario para el banner
   const habCfg = await getHabitDefs(athleteId);
@@ -11330,6 +11995,7 @@ async function tplCalendarioAtleta(athleteId){
   const compsCal = await getCompeticiones(athleteId);
   html += `<div class="card" id="calCard"><h2>Calendario</h2>${monthGridHtml(call.nextDate, journal, state.calOffset||0, planCal, compsCal)}</div>`;
 
+  if(habC) return html.replace('Sin sesiones registradas este mes.', 'Todavía no hay nada en el calendario este mes.');     // Hábitos: sin videollamada de revisión ni semanas de entrenamiento
   // Videollamada
   html += `<div class="card"><h2>Videollamada de revisión</h2>`;
   if(call.nextDate){
@@ -12477,7 +13143,7 @@ async function tplHabitos(athleteId){
   let html = `<div class="card">
     <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px;">
       <h2 style="margin:0;">Hábitos</h2>
-      <button class="btn ghost small" id="closeHabitsBtn">← Calendario</button>
+      <button class="btn ghost small" id="closeHabitsBtn">← ${esHabitos(state.athletes.find(a=>a.id === athleteId)) ? 'Hoy' : 'Calendario'}</button>
     </div>
     <div class="hab-anoche"><p>Cada día se marcan en el <b>registro de antes de dormir</b>, junto al resto de preguntas. Aquí los creas, los editas y ves tu constancia.</p>
       ${todos.length ? `<button class="btn small" id="habANocheBtn">Marcar los de hoy</button>` : ''}</div>`;
@@ -12552,7 +13218,11 @@ async function tplHabitosCoach(athleteId){
   return html;
 }
 
-async function tplPerfilAtleta(athleteId){ return await tplPlanAtletaCard(state.athletes.find(a=>a.id===athleteId)) + await tplPerfilAtletaBase(athleteId) + await tplRecordatorios(athleteId); }
+async function tplPerfilAtleta(athleteId){
+  const at = state.athletes.find(a=>a.id===athleteId);
+  const h = await tplPlanAtletaCard(at) + await tplPerfilAtletaBase(athleteId) + await tplRecordatorios(athleteId);
+  return esHabitos(at) ? quitaEntrenoPerfil(h).split('Cómo funcionan la rutina, la sesión y el cuestionario').join('Cómo funcionan Hoy, el Estudio y los retos') : h;
+}
 async function tplPerfilAtletaBase(athleteId){
   const me = state.athletes.find(a=>a.id===athleteId);
   const raw = await safeGet('intake-'+athleteId, true);
@@ -12769,13 +13439,13 @@ async function sincronizaCompeticiones(athleteId, origen){
 const ATLETA_TABS = [{k:'plan',l:'Plan'},{k:'seguimiento',l:'Seguimiento'},{k:'evaluacion',l:'Evaluación'},{k:'perfil',l:'Perfil'}];
 const ATLETA_SECCIONES = {
   plan:[{k:'semana',l:'Semana'},{k:'periodizacion',l:'Periodización y competiciones'}],
-  seguimiento:[{k:'progreso',l:'Progreso'},{k:'cruces',l:'Cruces'},{k:'sueno',l:'Sueño'},{k:'estudio',l:'Estudio'},{k:'resumen',l:'Resumen PDF'},{k:'diario',l:'Diario'},{k:'cuestionarios',l:'Cuestionarios'},{k:'habitos',l:'Hábitos'},{k:'snack',l:'Snack de movimiento'}],
+  seguimiento:[{k:'progreso',l:'Progreso'},{k:'cruces',l:'Cruces'},{k:'sueno',l:'Sueño'},{k:'estudio',l:'Estudio'},{k:'resumen',l:'Resumen PDF'},{k:'diario',l:'Diario'},{k:'cuestionarios',l:'Cuestionarios'},{k:'habitos',l:'Hábitos'},{k:'snack',l:'Snack de movimiento'},{k:'retos',l:'Retos semanales'}],
   evaluacion:[{k:'tests',l:'Tests'},{k:'gym',l:'Gym'},{k:'fotos',l:'Fotos'}]
 };
 // Los nombres de las 11 pestañas antiguas siguen valiendo para saltar a un sitio.
 const SUBTAB_LEGACY = { planificacion:['plan','semana'], periodizacion:['plan','periodizacion'], competiciones:['plan','periodizacion'],
   diario:['seguimiento','diario'], progreso:['seguimiento','progreso'], cuestionarios:['seguimiento','cuestionarios'], habitos:['seguimiento','habitos'],
-  tests:['evaluacion','tests'], gym:['evaluacion','gym'], fotos:['evaluacion','fotos'], perfil:['perfil',null] };
+  tests:['evaluacion','tests'], gym:['evaluacion','gym'], fotos:['evaluacion','fotos'], perfil:['perfil',null], retos:['seguimiento','retos'], snack:['seguimiento','snack'] };
 function irASubTab(nombre){
   const m = SUBTAB_LEGACY[nombre];
   if(!m){ state.athleteSubTab = nombre; return; }
@@ -12794,6 +13464,7 @@ async function resumenSeccion(athleteId, k){
   if(k === 'sueno'){ const hoy = todayISO(), s = resumenSueno(await getSuenoLog(athleteId), sumaDiasISO(hoy, -13), hoy); return s.noches ? `${nFmt(s.horas, 1)} h · descanso ${nFmt(s.calidad, 1)}/5 · ${s.noches} noches` : 'sin registros'; }
   if(k === 'estudio'){ const hoy = todayISO(), r = resumenEstudio(await getEstLog(athleteId), sumaDiasISO(hoy, -13), hoy); return r.ses ? `${r.ses} sesiones · ${estHM(r.min)} en 14 días` : 'sin sesiones'; }
   if(k === 'snack'){ const r = snackRacha(await getSnackLog(athleteId)); return r.total ? `racha ${r.actual} · ${r.total} hechos` : 'sin Snacks'; }
+  if(k === 'retos') return await retoResumenTxt(athleteId);
   if(k === 'periodizacion'){
     const plan = await getPlan(athleteId), comps = await getCompeticiones(athleteId);
     return `${plan.macros.length} macrociclo${plan.macros.length===1?'':'s'} · ${comps.length} ${comps.length===1?'competición':'competiciones'}`;
@@ -12802,6 +13473,7 @@ async function resumenSeccion(athleteId, k){
 }
 // Franja de datos cruzados: lo último de cada pestaña, a un toque.
 async function tplResumenAtleta(athleteId){
+  if(esHabitos(state.athletes.find(a=>a.id === athleteId))) return await tplResumenHabitos(athleteId);
   await sincronizaCompeticiones(athleteId);   // lo de los macrociclos y la lista única nunca se desincronizan
   const hoy = todayISO();
   const rawJ = await safeGet('journal-'+athleteId, true); let j = []; try{ j = rawJ ? JSON.parse(rawJ) : []; }catch(e){}
@@ -12822,6 +13494,7 @@ async function tplResumenAtleta(athleteId){
   </div>`;
 }
 async function contenidoSeccion(athleteId, k){
+  if(k === 'retos') return await tplRetosCoach(athleteId);
   if(k === 'semana') return await tplPlanificacionCoach(athleteId);
   if(k === 'periodizacion'){ { const atP = state.athletes.find(x=>x.id===athleteId); if(!planDe(atP).competicion) return tplAvisoCompeticion(atP); }
 if(state.compEditId) return await tplCompeticiones(athleteId, true);
@@ -12835,14 +13508,14 @@ if(state.compEditId) return await tplCompeticiones(athleteId, true);
   if(k === 'diario') return await tplDiarioLectura(athleteId, true);
   if(k === 'cuestionarios') return await tplQuestConfigAndRead(athleteId);
   if(k === 'habitos') return await tplHabitosCoach(athleteId);
-  if(k === 'snack') return await tplSnackStats(athleteId, true);
+  if(k === 'snack') return await tplMaterialCard(athleteId) + await tplSnackStats(athleteId, true);
   if(k === 'tests') return await tplTestsCoach(athleteId);
   if(k === 'gym') return await tplGym(athleteId, true);
   if(k === 'fotos') return await tplProgresoFotos(athleteId, true);
   return '';
 }
 async function tplSeccionesAtleta(athleteId, tab){
-  const secs = ATLETA_SECCIONES[tab];
+  const secs = seccionesAtletaDe(tab, athleteId);
   state.secActiva = state.secActiva || {};
   const activa = state.secActiva[tab] === undefined ? secs[0].k : state.secActiva[tab];
   let html = '';
@@ -12857,12 +13530,14 @@ async function tplSeccionesAtleta(athleteId, tab){
 async function tplAthleteDetail(athleteId){
   const a = state.athletes.find(x=>x.id===athleteId);
   if(SUBTAB_LEGACY[state.athleteSubTab]) irASubTab(state.athleteSubTab);
-  const tab = ATLETA_SECCIONES[state.athleteSubTab] || state.athleteSubTab === 'perfil' ? state.athleteSubTab : 'plan';
+  let tab = ATLETA_SECCIONES[state.athleteSubTab] || state.athleteSubTab === 'perfil' ? state.athleteSubTab : 'plan';
+  const habD = esHabitos(a);
+  if(habD && (tab === 'plan' || tab === 'evaluacion')) tab = 'seguimiento';
   let html = `<div class="row" style="justify-content:space-between;margin-bottom:14px;">
     <span style="font-family:'Fraunces',serif;font-size:19px;font-weight:600;">${escapeHtml(a?a.name:'')} ${tplPlanTag(a)}</span>
 <button class="btn ghost small" id="backToAthletes">← Atletas</button>
   </div>
-  <div class="sub-tabs">${ATLETA_TABS.map(t=>`<button data-subtab="${t.k}" class="${tab===t.k?'active':''}">${t.l}</button>`).join('')}</div>`;
+  <div class="sub-tabs">${ATLETA_TABS.filter(t=>!habD || t.k === 'seguimiento' || t.k === 'perfil').map(t=>`<button data-subtab="${t.k}" class="${tab===t.k?'active':''}">${t.l}</button>`).join('')}</div>`;
   if(tab === 'perfil') return html + await tplPerfilCoachBody(athleteId);
   html += await tplResumenAtleta(athleteId);
   return html + await tplSeccionesAtleta(athleteId, tab);
@@ -16483,6 +17158,7 @@ document.addEventListener('change', async e=>{
 async function retestInfo(athleteId){
   const at = state.athletes.find(a=>a.id === athleteId); if(!at) return null;
   const plan = planDe(at), fechas = [];
+  if(plan.entrenamiento === false) return null;
   try{ const b = JSON.parse((await safeGet('bateria-'+athleteId, true)) || 'null'); if(b && b.fecha) fechas.push(String(b.fecha).slice(0,10)); }catch(e){}
   try{ const h = JSON.parse((await safeGet('tests-historial-'+athleteId, true)) || '[]'); (Array.isArray(h) ? h : []).forEach(x=>{ if(x && x.fecha) fechas.push(String(x.fecha).slice(0,10)); }); }catch(e){}
   if(!fechas.length) return null;
@@ -18326,7 +19002,7 @@ async function bindDynamicEvents(){
   document.querySelectorAll('[data-subtab]').forEach(b=>b.addEventListener('click', ()=>{ state.athleteSubTab=b.dataset.subtab; renderScrollTop(); }));
   document.querySelectorAll('[data-secabrir]').forEach(b=>b.addEventListener('click', ()=>{
     const [tab, k] = b.dataset.secabrir.split('|'); state.secActiva = state.secActiva || {};
-    const actual = state.secActiva[tab] === undefined ? ATLETA_SECCIONES[tab][0].k : state.secActiva[tab];
+    const actual = state.secActiva[tab] === undefined ? seccionesAtletaDe(tab, state.selectedId)[0].k : state.secActiva[tab];
     state.secActiva[tab] = actual === k ? null : k;
     renderKeepScroll();
   }));
@@ -20158,7 +20834,7 @@ async function bindDynamicEvents(){
   const openHab = document.getElementById('openHabitsBtn');
   if(openHab) openHab.addEventListener('click', ()=>{ state.calShowHabits = true; renderScrollTop(); });
   const closeHab = document.getElementById('closeHabitsBtn');
-  if(closeHab) closeHab.addEventListener('click', ()=>{ state.calShowHabits = false; state.habEdit = null; renderScrollTop(); });
+  if(closeHab) closeHab.addEventListener('click', ()=>{ state.calShowHabits = false; state.habEdit = null; if(state.role === 'atleta' && esHabitos(atletaActual())) state.tab = 'calendario'; renderScrollTop(); });
   const habANoche = document.getElementById('habANocheBtn');
   if(habANoche) habANoche.addEventListener('click', async ()=>{
     await suenoAbre(athleteId, 'noche');
@@ -20376,7 +21052,7 @@ async function bindDynamicEvents(){
     const aviso = `¿Eliminar a ${at.name}?\n\nSe borrarán su ficha, rutinas, historial, diario, cuestionarios, periodización y tareas asociadas.\n\nEsta acción no se puede deshacer. Exporta una copia antes si quieres conservarlo.`;
     if(!confirm(aviso)) return;
     try{
-      for(const p of ['intake','profile','routine','routine-draft','routine-history','journal','quest','quest-config','call','plan','tutorial','session-activa','habits','habits-config','ciclo','ciclo-dia','ciclo-diario','saltos','readiness','bateria','tests-historial','sueno','sueno-preguntas','snack','estudio','estudio-cfg','resumen-notas']){
+      for(const p of ['intake','profile','routine','routine-draft','routine-history','journal','quest','quest-config','call','plan','tutorial','session-activa','habits','habits-config','ciclo','ciclo-dia','ciclo-diario','saltos','readiness','bateria','tests-historial','sueno','sueno-preguntas','snack','estudio','estudio-cfg','resumen-notas','reto','material']){
         await safeSet(p+'-'+id, '', true);
       }
       const tareas = await getTasks();
